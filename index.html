@@ -6,6 +6,7 @@
   <meta name="description" content="Portal de noticias y blog estudiantil de COAR Junín, con diseño grunge de los años 90.">
   <meta name="theme-color" content="#2E2E2E">
   <title>COAR Junín · Noticias + Blog</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;500;600;700&amp;display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%232E2E2E'/%3E%3Cpath d='M12 16h40M12 26h30M12 36h36M12 46h24' stroke='%23B5A642' stroke-width='5'/%3E%3C/svg%3E">
   <noscript><style>.reveal, #noticias .reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   <style>
@@ -585,8 +586,73 @@
     .blog-post p { color: #4c4a45; white-space: pre-wrap; }
     .post-meta { margin-bottom: 10px; color: var(--muted); font-size: 0.75rem; }
     .blog-empty { padding: 28px; color: var(--muted); background: rgba(233, 225, 212, 0.06); border: 1px dashed var(--muted); border-radius: var(--radius); text-align: center; }
-    .blog-aside .image-slot { aspect-ratio: 3 / 4; }
-    .blog-aside-note { padding: 16px; color: var(--primary); background: var(--secondary); border-radius: var(--radius); transform: rotate(1deg); }
+    #blog-estudiantes {
+      --primary: #5B3A30;
+      --secondary: #FFE3C3;
+      --neutral: #FFF8EF;
+      --surface: var(--neutral);
+      --muted: #75564B;
+      --border: #D2B5A0;
+      --shadow: 0 2px 12px rgba(60, 34, 25, 0.06);
+      color-scheme: light;
+      color: var(--primary);
+      background: var(--secondary);
+      font-family: Merriweather, Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    #blog-estudiantes .section-heading {
+      max-width: 1080px;
+      margin-inline: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--muted);
+    }
+    #blog-estudiantes :is(.section-heading h2, .section-heading > p, .access-panel > p, .blog-post p) {
+      color: var(--primary);
+    }
+    #blog-estudiantes .section-heading h2 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    #blog-estudiantes .section-heading > p:last-child { max-width: 62ch; }
+    #blog-estudiantes :is(.access-panel, .blog-composer, .blog-post) { border-color: var(--border); }
+    #blog-estudiantes .access-panel { transform: none; }
+    #blog-estudiantes .access-icon { color: var(--primary); background: var(--secondary); }
+    #blog-estudiantes :is(.access-panel h3, .blog-composer h3, .blog-post h3) {
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+    #blog-estudiantes :is(.access-input-row input, .blog-composer input, .blog-composer textarea) {
+      min-width: 0;
+      border-radius: var(--radius);
+    }
+    #blog-estudiantes :is(.access-input-row button, .blog-composer-actions button, .image-upload-control) {
+      color: var(--primary);
+      background: var(--secondary);
+      border-color: var(--muted);
+    }
+    #blog-estudiantes :is(.access-input-row button, .blog-composer-actions button, .image-upload-control, .request-access):hover {
+      color: var(--primary);
+      background: #F3D2AE;
+    }
+    #blog-estudiantes :is(.request-access, .blog-composer-actions .button-secondary) { background: transparent; }
+    #blog-estudiantes :is(a, button, input, textarea):focus-visible,
+    #blog-estudiantes .image-file-input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+    #blog-estudiantes .access-message:empty { min-height: 0; margin: 0; }
+    #blog-estudiantes .request-access { width: fit-content; margin-top: 1rem; }
+    #blog-estudiantes .access-panel small { color: var(--muted); font-size: 0.875rem; }
+    #blog-estudiantes .blog-post { overflow-wrap: anywhere; }
+    #blog-estudiantes .blog-post p { max-width: 72ch; }
+    #blog-estudiantes .blog-empty { background: var(--surface); }
+    #blog-estudiantes .blog-aside .image-slot { aspect-ratio: 4 / 3; background: var(--primary); }
+    #blog-estudiantes .image-placeholder { background: var(--surface); }
+    #blog-estudiantes .image-placeholder-icon { color: var(--primary); }
+    .blog-aside-note { margin: 0.75rem 0 0; color: var(--primary); font-size: 0.875rem; }
+
+    @media (max-width: 767px) {
+      #blog-estudiantes .blog-layout { grid-template-columns: minmax(0, 1fr); }
+    }
 
     /* Skeleton shimmer */
     .skeleton { position: relative; overflow: hidden; background: rgba(233, 225, 212, 0.18); border-radius: var(--radius); }
@@ -815,10 +881,9 @@
 
     <section class="section section-soft" id="blog-estudiantes" aria-labelledby="blog-title">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Espacio estudiantil</p>
+        <div class="section-heading">
           <h2 id="blog-title">Blog estudiantil</h2>
-          <p>Reflexiones, proyectos, investigaciones y experiencias compartidas por estudiantes con acceso concedido por COAR Junín.</p>
+          <p>Reflexiones, proyectos e investigaciones de estudiantes del COAR Junín.</p>
         </div>
 
         <div class="student-blog" data-api="/api/student-blog">
@@ -826,8 +891,8 @@
             <div>
               <div class="access-panel" id="student-blog-gate">
                 <div class="access-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
-                <h3>Acceso reservado para estudiantes</h3>
-                <p>Este apartado no muestra entradas públicas. La lectura y publicación requieren acceso individual concedido por la institución.</p>
+                <h3>Acceso estudiantil</h3>
+                <p>Usa el código asignado por el COAR Junín para leer y publicar entradas.</p>
                 <form class="student-form" id="student-login-form" autocomplete="off">
                   <label for="student-token">Código o token de acceso</label>
                   <div class="access-input-row"><input id="student-token" name="token" type="password" required><button type="submit">Entrar</button></div>
@@ -863,7 +928,7 @@
                 <img class="image-slot-image" data-image-target="blog-estudiantil" alt="Imagen pendiente: portada del blog" hidden>
                 <button class="image-clear-button" type="button" hidden>Quitar imagen</button>
               </figure>
-              <p class="blog-aside-note" style="margin-top:18px">Espacio para insertar una fotografía, portada, collage o ilustración estudiantil.</p>
+              <p class="blog-aside-note">Vista previa local de la portada.</p>
             </aside>
           </div>
         </div>
