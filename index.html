@@ -972,7 +972,7 @@
       .edition-cover { height: clamp(340px, 55vw, 400px); min-height: 330px; max-height: none; }
     }
 
-    /* News edition without image slots */
+    /* Compact news panels with original photography */
     .news-carousel { position: relative; }
     .news-carousel-viewport { overflow: visible; scroll-snap-type: none; touch-action: pan-y; }
     .news-carousel-track { display: block; }
@@ -1013,6 +1013,16 @@
       .news-carousel-button { inset-block-start: 4rem; }
       #news-prev { inset-inline-start: -1.85rem; }
       #news-next { inset-inline-end: -1.85rem; }
+    }
+
+    .news-media { margin: 0; aspect-ratio: 16 / 8; overflow: hidden; background: #203B65; }
+    .news-photo { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 250ms ease-out; }
+    .news-card:hover .news-photo { transform: scale(1.025); }
+    #noticia-fader .news-photo { object-position: center 17%; }
+    @media (min-width: 681px) {
+      .news-panel .news-card:last-child:nth-child(odd) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+      .news-panel .news-card:last-child:nth-child(odd) .news-media { aspect-ratio: auto; min-height: 12rem; position: relative; }
+      .news-panel .news-card:last-child:nth-child(odd) .news-photo { position: absolute; inset: 0; }
     }
   </style>
 </head>
@@ -1075,6 +1085,7 @@
         <div class="news-carousel-viewport" id="news-carousel-viewport" tabindex="0" aria-label="Paneles de noticias">
           <div class="news-carousel-track" id="news-carousel-track">
           <article class="news-card featured-card reveal" id="noticia-fader" data-category="Vida estudiantil" data-cover-title="FADER Coarino presenta sus propuestas">
+            <figure class="news-media"><img class="news-photo" src="fader-coarino-2027.jpg" width="1194" height="1600" loading="lazy" alt="Afiche de FADER Coarino para el Municipio Escolar 2027, con propuestas, candidatos y fotografías."></figure>
             <div class="card-body">
               <div class="card-topline"><span class="category">Vida estudiantil</span><span class="card-date">Municipio Escolar 2027</span></div>
               <h3>FADER Coarino presenta diez propuestas para el Municipio Escolar 2027 del COAR Junín</h3>
@@ -1085,6 +1096,7 @@
           </article>
 
           <article class="news-card reveal" id="noticia-portada" data-category="Olimpiadas" data-cover-title="Estudiantes del COAR Junín representarán al Perú en Olimpiada Internacional de Normalización en Corea del Sur">
+            <figure class="news-media"><img class="news-photo" src="images/coar-normalizacion.jpg" alt="Estudiantes del equipo Yachay Warriors de COAR Junín en la Olimpiada Nacional de Normalización." loading="lazy"></figure>
             <div class="card-body">
               <div class="card-topline"><span class="category">Olimpiadas</span><time class="card-date" datetime="2026-06-30">30 jun. 2026</time></div>
               <h3>Estudiantes del COAR Junín representarán al Perú en Olimpiada Internacional de Normalización en Corea del Sur</h3>
@@ -1103,6 +1115,7 @@
           </article>
 
           <article class="news-card reveal" id="noticia-vacantes" data-category="Institucional" data-cover-title="Hasta el 20 de marzo se cubren vacantes en el COAR Junín">
+            <figure class="news-media"><img class="news-photo" src="images/coar-vacantes.png" alt="Imagen periodística sobre vacantes y accesitarios en COAR Junín." loading="lazy"></figure>
             <div class="card-body">
               <div class="card-topline"><span class="category">Institucional</span><time class="card-date" datetime="2026-03-18">18 mar. 2026</time></div>
               <h3>Hasta el 20 de marzo se cubren vacantes en el COAR Junín</h3>
@@ -1119,6 +1132,7 @@
           </article>
 
           <article class="news-card reveal" id="noticia-admision" data-category="Admisión" data-cover-title="Más de 729 postulantes rinden prueba para una vacante en el COAR Junín">
+            <figure class="news-media"><img class="news-photo" src="images/coar-admision.jpg" alt="Jornada de evaluación para ingreso al COAR Junín." loading="lazy"></figure>
             <div class="card-body">
               <div class="card-topline"><span class="category">Admisión</span><time class="card-date" datetime="2026-02-08">8 feb. 2026</time></div>
               <h3>Más de 729 postulantes rinden prueba para una vacante en el COAR Junín</h3>
@@ -1142,6 +1156,7 @@
           </article>
 
           <article class="news-card reveal" id="noticia-astronomia" data-category="Olimpiadas" data-cover-title="Dos estudiantes del COAR Junín ganan medalla de bronce en Olimpiada Mundial de Astronomía">
+            <figure class="news-media"><img class="news-photo" src="images/coar-astronomia.jpg" alt="Estudiantes y delegación peruana en la Olimpiada Mundial de Astronomía." loading="lazy"></figure>
             <div class="card-body">
               <div class="card-topline"><span class="category">Olimpiadas</span><time class="card-date" datetime="2023-11-27">27 nov. 2023</time></div>
               <h3>Dos estudiantes del COAR Junín ganan medalla de bronce en Olimpiada Mundial de Astronomía</h3>
@@ -1158,6 +1173,7 @@
           </article>
 
           <article class="news-card reveal" id="noticia-unaat" data-category="Institucional" data-cover-title="UNAAT y COAR Junín fortalecen alianza para impulsar el talento de jóvenes de alto rendimiento">
+            <figure class="news-media"><img class="news-photo" src="images/coar-unaat.png" alt="Firma del convenio entre la Universidad Nacional Autónoma Altoandina de Tarma y COAR Junín." loading="lazy"></figure>
             <div class="card-body">
               <div class="card-topline"><span class="category">Institucional</span><time class="card-date" datetime="2026-08-11">11 ago. 2026</time></div>
               <h3>UNAAT y COAR Junín fortalecen alianza para impulsar el talento de jóvenes de alto rendimiento</h3>
@@ -1175,6 +1191,7 @@
           </article>
 
           <article class="news-card reveal" id="noticia-vitalfood" data-category="Vida estudiantil" data-cover-title="Alumnos del COAR Junín elaboran fideos instantáneos saludables con quinua y kiwicha">
+            <figure class="news-media"><img class="news-photo" src="images/coar-vitalfood.jpg" alt="Estudiantes del proyecto VitalFood con fideos elaborados con quinua y kiwicha." loading="lazy"></figure>
             <div class="card-body">
               <div class="card-topline"><span class="category">Vida estudiantil</span><time class="card-date" datetime="2025-12-24">24 dic. 2025</time></div>
               <h3>Alumnos del COAR Junín elaboran fideos instantáneos saludables con quinua y kiwicha</h3>
@@ -1248,6 +1265,10 @@
                   <li><strong>Vocal</strong> · Mauricio Kento Buen Día Jimenez</li>
                 </ul>
                 <p>El afiche no indica cuándo será la votación ni en qué plazos se implementarían las propuestas.</p>
+                <figure class="report-figure fader-poster">
+                  <img src="fader-coarino-2027.jpg" width="1194" height="1600" loading="lazy" alt="Afiche original de FADER Coarino con propuestas y candidaturas.">
+                  <figcaption>Afiche de campaña de FADER Coarino.</figcaption>
+                </figure>
                 <form class="report-question" id="fader-question">
                   <label for="fader-topic"><strong>¿Qué tema debería cubrir primero el periódico?</strong></label>
                   <select id="fader-topic" required>
@@ -1593,6 +1614,11 @@
         const source = card.querySelector('.card-source')?.textContent.trim() || 'Fuente original';
         const sourceLink = card.querySelector('.card-link[href]')?.href || '';
         const sourceLinkText = card.querySelector('.card-link[href]')?.textContent.trim().replace(/\s*→\s*$/, '') || 'Leer noticia original';
+        const photo = card.querySelector('.news-photo');
+        const photoSrc = photo?.getAttribute('src');
+        const photoHTML = photoSrc
+          ? '<figure class="report-figure news-dialog-image"><img src="' + escapeHTML(photoSrc) + '" alt="' + escapeHTML(photo.alt) + '"></figure>'
+          : '';
         const fullContent = card.querySelector('.news-full')?.innerHTML.trim() || `<p>${escapeHTML(summary)}</p>`;
 
         newsDialogPanel.innerHTML = `
@@ -1605,6 +1631,7 @@
           </div>
           ${summary ? `<p class="news-dialog-lead">${escapeHTML(summary)}</p>` : ''}
           
+          ${photoHTML}
           <div class="news-dialog-full">${fullContent}</div>
           <p class="news-dialog-source"><strong>Fuente:</strong> ${escapeHTML(source.replace(/^Fuente:\s*/i, ''))}</p>
           ${sourceLink ? `<p class="news-dialog-source-link"><a href="${escapeHTML(sourceLink)}" target="_blank" rel="noopener noreferrer">${escapeHTML(sourceLinkText)} <span aria-hidden="true">→</span></a></p>` : ''}
