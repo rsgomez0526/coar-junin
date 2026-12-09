@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Elige entre cinco blogs estudiantiles de ejemplo. Todos los perfiles y contenidos son ficticios.">
+  <meta name="theme-color" content="#0D1627">
+  <title>Elige un blog estudiantil · COAR Junín</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;500;600;700&amp;family=Inter:wght@400;500;700&amp;display=swap">
+  <style>
+    :root { color-scheme:dark; --primary:#0D1627; --secondary:#E8C66A; --surface:#142441; --surface-dark:#203B65; --neutral:#F1F4FC; --muted:#AEC0DF; --border:#5476A6; --radius:.5rem; --serif:Merriweather,Georgia,serif; --sans:Inter,system-ui,sans-serif; --mono:"Courier New",Courier,monospace; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-width:0; color:var(--neutral); background:var(--primary); font-family:var(--sans); line-height:1.6; }
+    body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.16; background-image:repeating-linear-gradient(0deg,rgba(174,192,223,.09) 0 1px,transparent 1px 5px); }
+    a { color:var(--secondary); text-underline-offset:3px; }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--secondary); outline-offset:3px; }
+    .skip-link { position:fixed; top:8px; left:-999px; z-index:500; padding:8px; color:#0D1627; background:#E8C66A; }
+    .skip-link:focus { left:8px; }
+    .container { width:min(1120px,calc(100% - 32px)); margin-inline:auto; }
+    .site-header { border-bottom:1px solid rgba(174,192,223,.2); background:rgba(13,22,39,.9); }
+    .navbar { min-height:72px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .brand { color:var(--neutral); font-family:var(--serif); font-weight:700; text-decoration:none; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin:0; padding:0; list-style:none; font-size:.875rem; }
+    .nav-links a { color:var(--muted); text-decoration:none; }
+    .hero { padding-block:clamp(3rem,8vw,6rem) clamp(2rem,5vw,4rem); }
+    .eyebrow { margin:0 0 .75rem; color:var(--secondary); font-family:var(--mono); font-size:.8rem; letter-spacing:.07em; text-transform:uppercase; }
+    h1 { max-width:17ch; margin:0; font-family:var(--serif); font-size:clamp(2.25rem,5.5vw,4.2rem); line-height:1.05; letter-spacing:-.035em; }
+    h1 em { color:var(--secondary); font-style:normal; }
+    .intro { max-width:65ch; margin:1.25rem 0 0; color:var(--muted); font-size:clamp(1rem,1.6vw,1.1rem); }
+    .notice { display:inline-flex; margin-top:1.25rem; padding:.55rem .8rem; color:var(--primary); background:var(--secondary); border-radius:999px; font-size:.8rem; font-weight:700; }
+    .chooser { padding-block:clamp(1rem,4vw,3rem) clamp(3rem,7vw,5rem); }
+    .blog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:clamp(1rem,2.5vw,1.5rem); }
+    .blog-choice { display:flex; flex-direction:column; min-width:0; padding:1.25rem; color:var(--neutral); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); text-decoration:none; box-shadow:0 12px 32px rgba(0,0,0,.22); transition:transform 240ms ease-out,border-color 240ms ease-out,background-color 240ms ease-out; animation:fadeInUp 460ms ease-out both; animation-delay:var(--delay,0ms); }
+    .blog-choice:nth-child(2) { --delay:70ms; } .blog-choice:nth-child(3) { --delay:140ms; } .blog-choice:nth-child(4) { --delay:210ms; } .blog-choice:nth-child(5) { --delay:280ms; }
+    .blog-choice:hover { color:var(--neutral); background:#1A3155; border-color:var(--secondary); transform:translateY(-4px); }
+    .choice-kicker { color:var(--secondary); font-family:var(--mono); font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+    .choice-image { position:relative; display:grid; place-items:center; min-height:132px; margin:1rem 0; padding:1rem; color:#91BDFF; background:repeating-linear-gradient(45deg,rgba(13,22,39,.2) 0 1px,transparent 1px 7px),var(--primary); border:1px dashed var(--border); border-radius:calc(var(--radius) - 2px); }
+    .choice-image svg { width:34px; height:34px; }
+    .choice-image span { position:absolute; right:8px; bottom:8px; color:var(--muted); background:rgba(13,22,39,.8); font-size:.68rem; }
+    .blog-choice h2 { margin:.25rem 0 .5rem; font-family:var(--serif); font-size:1.2rem; line-height:1.2; }
+    .choice-summary { color:var(--muted); font-size:.875rem; }
+    .choice-footer { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-top:auto; padding-top:1rem; color:var(--muted); font-size:.78rem; }
+    .choice-footer strong { color:var(--secondary); }
+    .back-link { display:inline-block; margin-top:1.5rem; }
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:520px) { .nav-links { display:none; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navegación">
+      <a class="brand" href="index.html#inicio">Voces del COAR</a>
+      <ul class="nav-links"><li><a href="index.html#noticias">Noticias</a></li><li><a href="index.html#blog-estudiantes">Blog estudiantil</a></li><li><a href="#contenido">Elegir perfil</a></li></ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow">Blog estudiantil · Sala de ejemplo · COAR Junín</p>
+        <h1 id="hero-title">Elige una <em>voz</em> para leer</h1>
+        <p class="intro">Cinco blogs independientes con entradas breves, estilos propios y perfiles inventados. Antes de entrar, elige con qué estudiante de ejemplo quieres empezar.</p>
+        <span class="notice">Contenido de demostración · Ningún perfil pertenece a una persona real</span>
+      </div>
+    </section>
+
+    <section class="chooser" aria-labelledby="blogs-title">
+      <div class="container">
+        <p class="eyebrow">Una entrada por estudiante</p>
+        <h2 id="blogs-title">Blogs disponibles</h2>
+        <div class="blog-grid">
+          <a class="blog-choice" href="blog-estudiante.html">
+            <span class="choice-kicker">Reflexión · 4 min</span>
+            <span class="choice-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h12v14H6.5"></path></svg><span>Imagen por añadir</span></span>
+            <h2>Aprender a preguntar mejor</h2>
+            <span class="choice-summary">Lucía convierte dudas pequeñas en una rutina de investigación y aprendizaje.</span>
+            <span class="choice-footer"><span>Lucía Fernández · ficticia</span><strong>Entrar →</strong></span>
+          </a>
+
+          <a class="blog-choice" href="blog-mateo.html">
+            <span class="choice-kicker">Tecnología · 4 min</span>
+            <span class="choice-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h5M8 17h3"></path></svg><span>Imagen por añadir</span></span>
+            <h2>Código sin prisa</h2>
+            <span class="choice-summary">Mateo ordena proyectos pequeños con planes simples, pruebas y pausas.</span>
+            <span class="choice-footer"><span>Mateo Álvarez · ficticio</span><strong>Entrar →</strong></span>
+          </a>
+
+          <a class="blog-choice" href="blog-sofia.html">
+            <span class="choice-kicker">Ciencia · 4 min</span>
+            <span class="choice-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 7h14M7 7c0 4 2 6 5 6s5-2 5-6M5 17h14"></path></svg><span>Imagen por añadir</span></span>
+            <h2>Cuaderno de observación</h2>
+            <span class="choice-summary">Sofía registra preguntas y observaciones sobre plantas desde su ventana.</span>
+            <span class="choice-footer"><span>Sofía Quispe · ficticia</span><strong>Entrar →</strong></span>
+          </a>
+
+          <a class="blog-choice" href="blog-diego.html">
+            <span class="choice-kicker">Música · 4 min</span>
+            <span class="choice-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l10-2v13M9 18a3 3 0 1 1-3-3h3M19 16a3 3 0 1 1-3-3h3"></path></svg><span>Imagen por añadir</span></span>
+            <h2>Aprender sin acelerar</h2>
+            <span class="choice-summary">Diego divide una pieza musical en pequeños pasos y registra sus dudas.</span>
+            <span class="choice-footer"><span>Diego Rojas · ficticio</span><strong>Entrar →</strong></span>
+          </a>
+
+          <a class="blog-choice" href="blog-valentina.html">
+            <span class="choice-kicker">Lectura · 4 min</span>
+            <span class="choice-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h12v14H6.5"></path></svg><span>Imagen por añadir</span></span>
+            <h2>Releer con atención</h2>
+            <span class="choice-summary">Valentina vuelve a un cuento conocido para notar detalles y preguntas.</span>
+            <span class="choice-footer"><span>Valentina Torres · ficticia</span><strong>Entrar →</strong></span>
+          </a>
+        </div>
+        <p><a class="back-link" href="index.html#blog-estudiantes">← Volver a Blog estudiantil</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

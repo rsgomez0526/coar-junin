@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portal de noticias y blog estudiantil de COAR Junín, con una paleta oscura, azul y dorada.">
+  <meta name="description" content="Voces del COAR, periódico del COAR Junín escrito por estudiantes, para estudiantes.">
   <meta name="theme-color" content="#0D1627">
-  <title>COAR Junín · Noticias + Blog</title>
+  <title>Voces del COAR · Periódico estudiantil de Junín</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;500;600;700&amp;display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D1627'/%3E%3Cpath d='M12 16h40M12 26h30M12 36h36M12 46h24' stroke='%23E8C66A' stroke-width='5'/%3E%3C/svg%3E">
   <noscript><style>.reveal, #noticias .reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
@@ -117,11 +117,15 @@
       top: 0;
       z-index: var(--z-sticky-nav);
       color: var(--neutral);
-      background: var(--primary);
-      border-bottom: 1px solid rgba(232, 198, 106, 0.38);
-      transition: box-shadow 200ms ease-out;
+      background: #111D31;
+      border-bottom: 1px solid rgba(232, 198, 106, 0.2);
+      transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
     }
-    .site-header.is-scrolled { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32); }
+    .site-header.is-scrolled { box-shadow: 0 6px 20px rgba(5, 10, 20, 0.2); }
+    @supports (backdrop-filter: blur(14px)) {
+      .site-header { background: rgba(13, 22, 39, 0.62); backdrop-filter: blur(14px) saturate(125%); }
+      .site-header.is-scrolled { background: rgba(13, 22, 39, 0.88); }
+    }
     .navbar {
       display: flex;
       align-items: center;
@@ -154,39 +158,62 @@
       transform: rotate(-2deg);
     }
     .brand small { display: block; color: #AEC0DF; line-height: 1.2; }
+    .site-header .brand { gap: 0.75rem; font-family: Merriweather, Georgia, serif; }
+    .site-header .brand-mark {
+      width: 36px;
+      height: 36px;
+      color: var(--secondary);
+      background: transparent;
+      border-color: rgba(232, 198, 106, 0.55);
+      border-radius: 50%;
+      font: 700 0.75rem/1 var(--font);
+      transform: none;
+    }
+    .site-header .brand small { font: 500 0.75rem/1.4 var(--font); }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: clamp(0.25rem, 1.25vw, 1.25rem);
       margin: 0;
       padding: 0;
       list-style: none;
     }
     .nav-links a {
-      display: inline-block;
-      padding: 9px 12px;
-      color: rgba(174, 192, 223, 0.78);
-      border-bottom: 2px solid transparent;
-      border-radius: var(--radius);
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.625rem;
+      color: #D8E3F6;
+      font-family: Merriweather, Georgia, serif;
+      font-size: 0.875rem;
       font-weight: 500;
       text-decoration: none;
-      transition: color 200ms ease-out, background-color 200ms ease-out;
+      transition: color 200ms ease-out;
     }
     .nav-links a:hover,
-    .nav-links a[aria-current="page"] { color: var(--neutral); }
-    .nav-links a[aria-current="page"] { border-bottom-color: var(--secondary); }
+    .nav-links a[aria-current="location"] { color: var(--secondary); }
+    .nav-links a[aria-current="location"]::after {
+      position: absolute;
+      inset: auto 0.625rem 0.2rem;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
 
     .menu-toggle {
       display: none;
       align-items: center;
       gap: 8px;
+      min-height: 44px;
       padding: 8px 12px;
       color: var(--neutral);
       background: transparent;
-      border: 1.5px solid var(--muted);
+      border: 1px solid rgba(232, 198, 106, 0.45);
       font-weight: 500;
     }
+    .menu-toggle svg { width: 18px; height: 18px; color: var(--secondary); }
 
     /* Buttons */
     .button,
@@ -279,6 +306,7 @@
       min-height: 100dvh;
       display: grid;
       align-items: center;
+      justify-content: center;
       padding-block: clamp(4rem, 8vw, 8rem);
       overflow: hidden;
       background:
@@ -311,6 +339,7 @@
       gap: clamp(2rem, 5vw, 5rem);
       align-items: center;
     }
+    .hero-grid > * { min-width: 0; }
     .hero-copy { max-width: 780px; }
     .hero h1 {
       margin: 0;
@@ -436,29 +465,8 @@
       background: var(--neutral);
     }
     .image-slot-image[hidden] { display: none; }
-    .image-clear-button {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      z-index: 3;
-      padding: 6px 9px;
-      color: var(--neutral);
-      background: rgba(13, 22, 39, 0.88);
-      border: 1px solid rgba(174, 192, 223, 0.3);
-      font-size: 0.75rem;
-    }
-    .image-clear-button[hidden] { display: none; }
 
     /* News */
-    .news-toolbar {
-      display: grid;
-      gap: var(--base);
-      margin-bottom: calc(var(--base) * 4);
-      padding: calc(var(--base) * 3);
-      background: rgba(174, 192, 223, 0.06);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-    }
     .search-form { display: grid; gap: 6px; }
     .search-form label { font-size: 0.875rem; font-weight: 500; }
     .search-row { display: flex; gap: 9px; }
@@ -478,28 +486,6 @@
       border: 1.5px solid var(--primary);
       font-weight: 600;
     }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-button {
-      padding: 7px 12px;
-      color: rgba(174, 192, 223, 0.8);
-      background: transparent;
-      border: 1.5px solid var(--muted);
-      border-radius: 999px;
-      font-size: 0.875rem;
-      font-weight: 500;
-    }
-    .filter-button:hover { color: var(--neutral); border-color: var(--secondary); }
-    .filter-button.is-active { color: var(--primary); background: var(--secondary); border-color: var(--secondary); }
-    .results-line { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px; color: #AEC0DF; font-size: 0.875rem; }
-    .results-line button { padding: 2px 0; color: var(--secondary); background: transparent; border: 0; text-decoration: underline; }
-
-    .news-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
-      grid-auto-rows: auto;
-      gap: clamp(1rem, 2vw, 1.5rem);
-      align-items: start;
-    }
     .news-card {
       display: flex;
       min-width: 0;
@@ -516,6 +502,8 @@
     .news-card[hidden] { display: none; }
     .news-card.featured-card { grid-column: span 2; }
     .news-card.featured-card .image-slot { aspect-ratio: 16 / 9; }
+    .news-card.featured-card .image-slot.image-slot--portrait { aspect-ratio: 4 / 5; }
+    .news-card.featured-card .image-slot.image-slot--portrait .image-slot-image { object-fit: contain; background: var(--neutral); }
     .news-card.featured-card .card-body { padding: clamp(1.25rem, 3vw, 2rem); }
     .news-card:not(.featured-card):nth-child(2n) .image-slot { aspect-ratio: 1 / 1; }
     .news-card .image-slot { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; }
@@ -549,6 +537,8 @@
     .section-actions .button-light:hover { color: var(--neutral); background: rgba(174, 192, 223, 0.08); border-color: var(--secondary); }
 
     /* Student blog */
+    .blog-extension-launch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); padding: 1rem; background: rgba(32,59,101,.35); border: 1px solid var(--border); border-radius: var(--radius); }
+    .blog-extension-launch span { color: var(--muted); font-size: .875rem; }
     .student-blog { max-width: 1080px; margin-inline: auto; }
     .blog-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.45fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
     .access-panel,
@@ -665,12 +655,157 @@
     #blog-estudiantes .blog-aside .image-slot { aspect-ratio: 4 / 3; background: var(--blog-blue); }
     #blog-estudiantes .image-placeholder { background: var(--surface); border-color: var(--border); }
     #blog-estudiantes .image-placeholder-icon { color: var(--blog-blue-light); }
-    #blog-estudiantes .image-clear-button { color: var(--primary); }
     .blog-aside-note { margin: 0.75rem 0 0; color: var(--primary); font-size: 0.875rem; }
 
     @media (max-width: 767px) {
       #blog-estudiantes .blog-layout { grid-template-columns: minmax(0, 1fr); }
     }
+
+    /* Carousel panels + floating search */
+    .news-carousel { min-width: 0; }
+    .news-carousel-viewport {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      border-radius: var(--radius);
+      outline-offset: 4px;
+    }
+    .news-carousel-viewport::-webkit-scrollbar { height: 8px; }
+    .news-carousel-viewport::-webkit-scrollbar-track { background: rgba(174, 192, 223, 0.12); border-radius: 999px; }
+    .news-carousel-viewport::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 999px; }
+    .news-carousel-track { display: flex; align-items: flex-start; gap: clamp(1rem, 2vw, 1.5rem); width: 100%; min-width: 0; }
+    .news-panel {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+      align-items: start;
+      padding: 4px 4px 18px;
+      animation: panelSlideIn 420ms ease-out both;
+      animation-delay: calc(var(--reveal-delay, 0ms));
+    }
+    .news-panel .news-card { min-width: 0; animation: cardEnter 420ms ease-out both; animation-delay: calc(var(--reveal-delay, 0ms) + 80ms); }
+    .news-panel .news-card:nth-child(2) { animation-delay: 80ms; }
+    .news-panel .news-card:nth-child(3) { animation-delay: 160ms; }
+    .news-panel .news-card:nth-child(4) { animation-delay: 240ms; }
+    .news-panel .news-card:nth-child(5) { animation-delay: 320ms; }
+    .news-panel .news-card .image-slot-image { transition: transform 420ms ease-out, filter 200ms ease-out; }
+    .news-panel .news-card:hover .image-slot-image { transform: scale(1.035); filter: saturate(1.08); }
+    .news-card.open-news, .news-card .open-news { transition: color 200ms ease-out; }
+    .news-card .card-link { transition: color 200ms ease-out, transform 200ms ease-out; }
+    .news-card:hover .card-link { transform: translateX(3px); }
+    .news-card[hidden] { display: none; }
+
+    .news-carousel-footer { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: clamp(1rem, 2vw, 1.5rem); }
+    .news-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .news-carousel-button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; color: var(--neutral); background: var(--surface); border: 1px solid var(--border); border-radius: 50%; transition: transform 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out; }
+    .news-carousel-button svg { width: 20px; height: 20px; }
+    .news-carousel-button:hover:not(:disabled) { color: var(--primary); background: var(--secondary); border-color: var(--secondary); transform: translateY(-2px); }
+    .news-carousel-button:disabled { opacity: 0.35; cursor: default; }
+    .news-carousel-status { min-width: 11ch; color: var(--muted); font-size: 0.875rem; text-align: center; }
+    .news-carousel-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .news-carousel-dot { width: 10px; height: 10px; padding: 0; background: rgba(174, 192, 223, 0.35); border: 0; border-radius: 50%; transition: transform 200ms ease-out, background-color 200ms ease-out; }
+    .news-carousel-dot:hover, .news-carousel-dot.is-active { background: var(--secondary); }
+    .news-carousel-dot.is-active { transform: scale(1.45); }
+
+    .news-search-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: var(--z-overlay);
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      color: var(--primary);
+      background: var(--secondary);
+      border: 1px solid var(--primary);
+      border-radius: 50%;
+      box-shadow: var(--shadow-hover);
+      transition: transform 220ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out;
+      animation: searchPulse 420ms ease-out both;
+    }
+    .news-search-fab svg { width: 25px; height: 25px; }
+    .news-search-fab:hover { transform: translateY(-3px) scale(1.05); background: #F4D988; box-shadow: 0 10px 26px rgba(0,0,0,.34); }
+    .news-search-fab:active { transform: translateY(1px) scale(.96); }
+    .back-to-top { bottom: 84px; }
+
+    .news-search-dialog { width: min(calc(100% - 32px), 560px); max-width: 560px; padding: 0; color: var(--neutral); background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--secondary); border-radius: var(--radius); box-shadow: var(--shadow-hover); }
+    .news-search-dialog[open] { animation: dialogIn 240ms ease-out both; }
+    .news-search-dialog::backdrop { background: rgba(3,8,18,.68); backdrop-filter: blur(4px); }
+    .news-search-dialog-panel { padding: clamp(1.25rem,4vw,2rem); }
+    .news-search-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .news-search-dialog-header h2 { margin: 0; color: var(--secondary); font-size: 1.5rem; }
+    .news-search-close { width: 40px; height: 40px; padding: 0; color: var(--neutral); background: transparent; border: 1px solid var(--border); border-radius: 50%; font-size: 1.25rem; }
+    .news-search-dialog .search-form { display: grid; gap: 7px; }
+    .news-search-dialog .search-row { display: flex; gap: 8px; }
+    .news-search-dialog input { width: 100%; min-width: 0; min-height: 44px; padding: 9px 12px; color: var(--primary); background: var(--neutral); border: 1px solid var(--border); }
+    .news-search-dialog .search-row button { padding: 9px 15px; color: var(--neutral); background: var(--primary); border: 1.5px solid var(--primary); font-weight: 600; }
+    .news-search-dialog .results-line { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 0.875rem; }
+    .news-search-dialog .results-line button { padding: 2px 0; color: var(--secondary); background: transparent; border: 0; text-decoration: underline; }
+
+    @keyframes panelSlideIn { from { opacity: .45; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes searchPulse { from { opacity: 0; transform: scale(.82) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes dialogIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+      .news-search-dialog .search-row { flex-direction: column; }
+    }
+
+    /* Floating full-news panel */
+    .news-card { cursor: pointer; }
+    .news-card :is(a, button, input, select, textarea, label, form, details) { cursor: auto; }
+    .news-card :is(a, button, label) { cursor: pointer; }
+    .open-news { width: 100%; padding: 0; color: #91BDFF; background: transparent; border: 0; text-align: left; }
+    .open-news:hover { color: var(--secondary); }
+
+    .news-dialog {
+      width: min(calc(100% - 32px), 820px);
+      max-height: min(90dvh, 900px);
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      color: var(--neutral);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+    .news-dialog[open] { display: flex; flex-direction: column; }
+    .news-dialog::backdrop { background: rgba(3, 8, 18, 0.82); backdrop-filter: blur(5px); }
+    .news-dialog-panel { max-height: min(90dvh, 900px); overflow-y: auto; padding: clamp(1.25rem, 4vw, 2.5rem); }
+    .news-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+    .news-dialog-header h2 { max-width: 32ch; margin: 0; color: var(--secondary); font-size: clamp(1.5rem, 4vw, 2.35rem); line-height: 1.15; letter-spacing: -0.025em; }
+    .news-dialog-header .section-kicker { margin-bottom: 0.55rem; }
+    .news-dialog-close { flex: 0 0 auto; width: 44px; height: 44px; padding: 0; color: var(--neutral); background: transparent; border: 1px solid var(--border); border-radius: 50%; font-size: 1.5rem; line-height: 1; }
+    .news-dialog-close:hover { color: var(--primary); background: var(--secondary); border-color: var(--secondary); }
+    .news-dialog-lead { margin: 0 0 1rem; color: var(--muted); font-size: 1rem; }
+    .news-dialog h4 { margin: 1.4rem 0 0.5rem; color: var(--secondary); }
+    .news-dialog :is(ol, ul) { margin-block: 0.5rem 1rem; padding-left: 1.4rem; }
+    .news-dialog li { margin-bottom: 0.45rem; color: var(--muted); }
+    .news-dialog li::marker { color: var(--secondary); }
+    .news-dialog p { color: var(--muted); }
+    .news-dialog strong { color: var(--neutral); }
+    .news-dialog .report-figure { margin: 1.5rem 0; }
+    .news-dialog .report-figure img { display: block; width: auto; max-width: min(100%, 36rem); height: auto; margin-inline: auto; border-radius: var(--radius); }
+    .news-dialog .report-figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
+    .news-dialog .report-question { display: grid; gap: 0.65rem; padding-block: 0.75rem 1rem; }
+    .news-dialog .report-question select { width: 100%; min-height: 44px; padding: 0.5rem; color: var(--primary); background: var(--neutral); border: 1px solid var(--border); }
+    .news-dialog .report-question button { justify-self: start; }
+    .news-dialog .report-question p { margin: 0; font-size: 0.875rem; }
+    .news-dialog .report-question strong { color: var(--neutral); }
 
     /* Skeleton shimmer */
     .skeleton { position: relative; overflow: hidden; background: rgba(174, 192, 223, 0.18); border-radius: var(--radius); }
@@ -697,15 +832,13 @@
 
     @media (max-width: 768px) {
       .menu-toggle { display: inline-flex; }
-      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding: 8px 0; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding: 8px 0; border-top: 1px solid var(--border-light); }
       .nav-links.is-open { display: flex; }
+      .nav-links a[aria-current="location"]::after { inset: 0.625rem auto 0.625rem 0; width: 1px; height: auto; }
       .hero-grid, .blog-layout { grid-template-columns: 1fr; }
-      .hero-grid { gap: 32px; }
+      .hero-grid { gap: 32px; grid-template-columns: minmax(0, 1fr); }
       .image-slot--hero { aspect-ratio: 4 / 3; max-width: 560px; }
-      .news-grid { grid-template-columns: 1fr; }
       .news-card.featured-card { grid-column: span 1; }
-
-
       .news-card.featured-card .image-slot { aspect-ratio: 4 / 3; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
       .search-row, .access-input-row { flex-direction: column; }
@@ -725,25 +858,184 @@
     }
 
     @media print {
-      .site-header, .menu-toggle, .news-toolbar, .hero-actions, .section-actions, .back-to-top { display: none; }
+      .site-header, .menu-toggle, .hero-actions, .section-actions, .back-to-top { display: none; }
       body { color: #2E2E2E; background: #fff; }
       .section { padding-block: 24px; }
+    }
+    /* Portada editorial */
+    .hero, .section-heading, .card-body, .redaccion { font-family: Merriweather, Georgia, serif; }
+    .hero { min-height: calc(100dvh - 76px); padding-block: clamp(3rem, 6vw, 5rem); }
+    .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+    .hero-copy h1 { font-size: clamp(3.3rem, 8vw, 8rem); line-height: 0.95; letter-spacing: -0.06em; }
+    .hero-copy h1 span { display: block; color: var(--secondary); }
+    .hero-description { font-size: clamp(1rem, 1.7vw, 1.2rem); }
+    .hero-actions .button-secondary { color: var(--neutral); }
+    .hero-actions .button-secondary:hover { background: #203B65; border-color: #91BDFF; }
+    .edition-cover {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      align-content: stretch;
+      justify-items: center;
+      align-items: center;
+      gap: clamp(0.75rem, 1.5vw, 1.25rem);
+      width: 100%;
+      min-width: 0;
+      min-height: 360px;
+      height: clamp(360px, 48vw, 480px);
+      max-height: 480px;
+      margin: 0;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      overflow: hidden;
+      color: var(--primary);
+      background: var(--secondary);
+      border: 1px solid #F4D988;
+    }
+    .edition-cover::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(13, 22, 39, 0.1) 14px 15px);
+      mask-image: linear-gradient(145deg, transparent 30%, black);
+    }
+    .edition-cover p { margin: 0; }
+    .edition-cover .cover-caption {
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid currentColor;
+      font: 700 0.85rem/1.4 var(--font);
+      text-transform: uppercase;
+    }
+    .edition-cover .cover-title {
+      align-self: center;
+      width: 100%;
+      max-width: 20ch;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      font-size: clamp(1.45rem, 3.2vw, 3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      overflow-wrap: break-word;
+      text-align: center;
+      margin-inline: auto;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+    .edition-cover .cover-caption { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+    .edition-cover a { width: fit-content; max-width: 100%; margin-inline: auto; color: inherit; font-weight: 700; text-align: center; }
+    .edition-cover a:hover { color: #203B65; }
+    .edition-cover a:focus-visible { outline-color: var(--primary); }
+    .report-details { margin-block: 0.25rem 1rem; }
+    .report-details li { margin-block: 0.35rem; }
+    .report-details h4 { margin: 1.5rem 0 0.5rem; color: var(--secondary); }
+    .report-figure { margin: 1.5rem 0; }
+    .report-figure img { display: block; max-width: min(100%, 36rem); height: auto; border-radius: var(--radius); }
+    .report-figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
+    .report-question { display: grid; gap: 0.65rem; padding-block: 0.75rem 1rem; }
+    .report-question select { min-width: 0; width: 100%; min-height: 44px; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); }
+    .report-question button { justify-self: start; }
+    .report-question p { margin: 0; font-size: 0.875rem; }
+    .institution-entry {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: radial-gradient(ellipse at top, #203B65, var(--primary) 65%);
+      font-family: Merriweather, Georgia, serif;
+    }
+    #newspaper[hidden] { display: none; }
+    .institution-card {
+      width: min(100%, 35rem);
+      padding: clamp(1.5rem, 6vw, 3rem);
+      background: #142441;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hover);
+    }
+    .institution-card h1 { margin: 0; color: var(--secondary); line-height: 1.15; font-size: clamp(1.9rem, 5vw, 2.75rem); }
+    .institution-card p { color: var(--muted); }
+    .institution-help { display: block; margin-top: 1rem; font-size: 0.875rem; }
+    .redaccion { color: var(--neutral); background: #142441; }
+    .redaccion-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1rem, 5vw, 5rem); align-items: start; }
+    .redaccion .section-heading { margin-bottom: 0; }
+    .pitch-template { padding: 0 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); }
+    .pitch-template summary { padding-block: 1rem; cursor: pointer; color: var(--secondary); font-weight: 700; }
+    .pitch-template li { margin-bottom: 0.7rem; }
+    .pitch-template p { color: var(--muted); }
+    @media (max-width: 767px) {
+      .hero-grid, .redaccion-grid { grid-template-columns: minmax(0, 1fr); }
+      .edition-cover { height: clamp(340px, 55vw, 400px); min-height: 330px; max-height: none; }
+    }
+
+    /* News edition without image slots */
+    .news-carousel { position: relative; }
+    .news-carousel-viewport { overflow: visible; scroll-snap-type: none; touch-action: pan-y; }
+    .news-carousel-track { display: block; }
+    .news-panel {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      align-items: stretch;
+      padding: 0;
+    }
+    .news-panel[hidden], .news-carousel-button[hidden] { display: none; }
+    .news-panel .news-card { grid-column: auto; background: #142441; border-top: 2px solid var(--border); }
+    .news-panel .news-card.featured-card { border-top-color: var(--secondary); background: #192d4e; }
+    .news-panel .news-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .news-panel .card-body { padding: clamp(1rem, 2.5vw, 1.65rem); }
+    .news-panel .card-summary { margin-bottom: 1rem; }
+    .news-panel .card-source { padding-top: 0.65rem; }
+    .news-carousel-footer { margin-top: 0.75rem; }
+    .news-carousel-status { margin: 0; }
+    .news-carousel-button {
+      position: absolute;
+      z-index: 2;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      background: rgba(17, 34, 61, 0.82);
+      backdrop-filter: blur(10px);
+      border-color: rgba(232, 198, 106, 0.7);
+      color: var(--secondary);
+      box-shadow: var(--shadow);
+    }
+    #news-prev { inset-inline-start: -1.25rem; }
+    #news-next { inset-inline-end: -1.25rem; }
+    .news-carousel-button:hover:not([aria-disabled="true"]) { transform: translateY(-50%); background: var(--secondary); }
+    .news-carousel-button[aria-disabled="true"] { opacity: 0.55; cursor: default; transform: translateY(-50%); }
+    #blog-estudiantes .blog-layout { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 680px) {
+      .news-panel { grid-template-columns: minmax(0, 1fr); }
+      .news-carousel { margin-inline: 0.65rem; }
+      .news-carousel-button { inset-block-start: 4rem; }
+      #news-prev { inset-inline-start: -1.85rem; }
+      #news-next { inset-inline-end: -1.85rem; }
     }
   </style>
 </head>
 <body>
+  <!-- Acceso institucional: disabled temporarily. -->
+  <div id="newspaper">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header">
     <nav class="navbar container" aria-label="Navegación principal">
       <a class="brand" href="#inicio">
         <span class="brand-mark" aria-hidden="true">CJ</span>
-        <span><strong>COAR Junín</strong><small>Noticias + Blog</small></span>
+        <span><strong>Voces del COAR</strong><small>COAR Junín</small></span>
       </a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menú</button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        Índice
+      </button>
       <ul class="nav-links" id="nav-menu">
-        <li><a href="#noticias" aria-current="page">Noticias</a></li>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#noticias">Noticias</a></li>
         <li><a href="#blog-estudiantes">Blog estudiantil</a></li>
+        <li><a href="#redaccion">Participa</a></li>
       </ul>
     </nav>
   </header>
@@ -752,34 +1044,22 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero-grid container">
         <div class="hero-copy reveal">
-          <p class="eyebrow">COAR Junín · Junín, Perú · Edición escolar</p>
-          <h1 id="hero-title">Noticias, logros y novedades de COAR Junín.</h1>
+          <p class="eyebrow">Periódico estudiantil · Junín, Perú</p>
+          <h1 id="hero-title" tabindex="-1">Voces del <span>COAR</span></h1>
           <p class="hero-description">
-            Una página de noticias verificadas y un espacio estudiantil reservado,
-            para compartir proyectos, investigaciones y experiencias.
+            Un periódico del COAR Junín escrito por estudiantes, para estudiantes. Aquí contamos lo que pasa en nuestra comunidad y hacemos preguntas sobre lo que queremos cambiar.
           </p>
           <div class="hero-actions">
             <a class="button button-accent" href="#noticias">Ver noticias <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="#blog-estudiantes" style="color:var(--neutral);border-color:var(--muted)">Blog estudiantil</a>
+            <a class="button button-secondary" href="#redaccion">Propón una historia</a>
           </div>
         </div>
 
-        <figure class="image-slot image-slot--hero reveal" data-image-slot="hero-portada">
-          <div class="tape" aria-hidden="true"></div>
-          <div class="image-placeholder">
-            <svg class="image-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-4-4L5 21"></path>
-            </svg>
-            <span class="image-placeholder-title">Cargar imagen principal</span>
-            <span class="image-placeholder-hint">Selecciona JPG, PNG, WebP o GIF.</span>
-            <label class="image-upload-control">
-              <input class="image-file-input" type="file" accept="image/*">
-              <span>Seleccionar archivo</span>
-            </label>
-          </div>
-          <img class="image-slot-image" data-image-target="hero-portada" alt="Imagen principal pendiente de cargar" hidden>
-          <button class="image-clear-button" type="button" hidden>Quitar imagen</button>
-        </figure>
+        <section class="edition-cover" id="cover-carousel" aria-label="Titulares destacados">
+          <p class="cover-caption" id="cover-caption">En portada · Vida estudiantil</p>
+          <h2 class="cover-title" id="cover-title">FADER Coarino presenta sus propuestas</h2>
+          <a id="cover-link" href="#noticia-fader">Leer la noticia <span aria-hidden="true">→</span></a>
+        </section>
       </div>
     </section>
 
@@ -788,113 +1068,202 @@
         <div class="section-heading reveal">
           <p class="section-kicker">Actualidad</p>
           <h2 id="noticias-title">Últimas noticias</h2>
-          <p>Novedades verificadas de COAR Junín, con enlaces a las fuentes originales. Carga una imagen en cada espacio.</p>
+          <p>Novedades del COAR Junín con sus fuentes.</p>
         </div>
 
-        <div class="news-toolbar reveal">
-          <form class="search-form" id="news-search-form" role="search">
-            <label for="news-search">Buscar en las noticias</label>
-            <div class="search-row">
-              <input id="news-search" type="search" placeholder="Olimpiada, vacantes, astronomía…" autocomplete="off">
-              <button type="submit">Buscar</button>
+        <div class="news-carousel" id="news-grid">
+        <div class="news-carousel-viewport" id="news-carousel-viewport" tabindex="0" aria-label="Paneles de noticias">
+          <div class="news-carousel-track" id="news-carousel-track">
+          <article class="news-card featured-card reveal" id="noticia-fader" data-category="Vida estudiantil" data-cover-title="FADER Coarino presenta sus propuestas">
+            <div class="card-body">
+              <div class="card-topline"><span class="category">Vida estudiantil</span><span class="card-date">Municipio Escolar 2027</span></div>
+              <h3>FADER Coarino presenta diez propuestas para el Municipio Escolar 2027 del COAR Junín</h3>
+              <p class="card-summary">La lista propone coordinar la carga académica, ampliar los recursos de estudio y responder a las sugerencias del alumnado.</p>
+              <p class="card-source">Fuente: Afiche de campaña · FADER Coarino</p>
+              <button type="button" class="open-news card-link" id="fader-open" data-news-target="noticia-fader">Ver noticia completa <span aria-hidden="true">→</span></button>
             </div>
-          </form>
-          <div class="filters" aria-label="Filtrar por categoría" role="group">
-            <button class="filter-button is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-            <button class="filter-button" type="button" data-filter="Olimpiadas" aria-pressed="false">Olimpiadas</button>
-            <button class="filter-button" type="button" data-filter="Institucional" aria-pressed="false">Institucional</button>
-            <button class="filter-button" type="button" data-filter="Admisión" aria-pressed="false">Admisión</button>
-          </div>
-        </div>
+          </article>
 
-        <div class="results-line"><span id="results-count" aria-live="polite">4 noticias</span><button id="clear-filters" type="button" hidden>Limpiar filtros</button></div>
-
-        <div class="news-grid" id="news-grid">
-          <article class="news-card featured-card reveal" data-category="Olimpiadas">
-            <figure class="image-slot image-slot--wide" data-image-slot="noticia-olimpiada-normalizacion">
-              <div class="image-placeholder">
-                <svg class="image-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-4-4L5 21"></path></svg>
-                <span class="image-placeholder-title">Cargar imagen</span>
-                <span class="image-placeholder-hint">Olimpiada Internacional de Normalización</span>
-                <label class="image-upload-control"><input class="image-file-input" type="file" accept="image/*"><span>Seleccionar archivo</span></label>
-              </div>
-              <img class="image-slot-image" data-image-target="noticia-olimpiada-normalizacion" alt="Imagen pendiente: Olimpiada Internacional de Normalización" hidden>
-              <button class="image-clear-button" type="button" hidden>Quitar imagen</button>
-            </figure>
+          <article class="news-card reveal" id="noticia-portada" data-category="Olimpiadas" data-cover-title="Estudiantes del COAR Junín representarán al Perú en Olimpiada Internacional de Normalización en Corea del Sur">
             <div class="card-body">
               <div class="card-topline"><span class="category">Olimpiadas</span><time class="card-date" datetime="2026-06-30">30 jun. 2026</time></div>
               <h3>Estudiantes del COAR Junín representarán al Perú en Olimpiada Internacional de Normalización en Corea del Sur</h3>
               <p class="card-summary">El equipo “Yachay Warriors” ganó la 8.ª Olimpiada Nacional de Normalización 2026, superó a 57 equipos de 16 regiones y competirá en agosto con más de 15 economías del Foro APEC.</p>
-              <p class="card-source">Fuente: MINEDU · INACAL</p>
-              <a class="card-link" href="https://www.gob.pe/institucion/minedu/noticias/1413115-estudiantes-del-coar-junin-representaran-al-peru-en-olimpiada-internacional-de-normalizacion-en-corea-del-sur" target="_blank" rel="noopener noreferrer">Leer noticia oficial <span aria-hidden="true">→</span></a>
+              <p class="card-source">Fuente: MINEDU · INACAL · Foto publicada en la nota original</p>
+              <button type="button" class="open-news card-link" data-news-target="noticia-portada">Leer noticia completa <span aria-hidden="true">→</span></button>
+              <a class="card-link" href="https://www.gob.pe/institucion/minedu/noticias/1413115-estudiantes-del-coar-junin-representaran-al-peru-en-olimpiada-internacional-de-normalizacion-en-corea-del-sur" target="_blank" rel="noopener noreferrer">Fuente original <span aria-hidden="true">→</span></a>
+              <template class="news-full"><p>La lista peruana la integran <strong>Sayuri Rojas Cedano, Patrick Cambillo Peralta y Daniel Malpartida Gonzales</strong>. Su proyecto se presenta bajo el lema <strong>“Internet de las cosas para la sostenibilidad”</strong>.</p>
+      <h4>Proyecto presentado</h4>
+      <p>Un sistema de riego inteligente basado en inteligencia artificial para responder a escenarios de escasez hídrica y estrés hídrico extremo. La propuesta integra captación de agua de lluvia, reutilización de aguas residuales y energías renovables: paneles solares, energía térmica y biodigestores.</p>
+      <h4>Logro</h4>
+      <p>COAR Junín obtuvo el primer lugar tras imponerse a <strong>57 equipos de 16 regiones</strong>. La representación peruana buscará una medalla en la <strong>21.ª Olimpiada Internacional de Normalización</strong>, en agosto en Corea del Sur, contra delegaciones de Asia y Europa.</p>
+      <h4>Formación impulsada</h4>
+      <p>El certamen fomenta pensamiento crítico, trabajo colaborativo, normas técnicas e innovación. La ministra de Educación, María Esther Cuadros, destacó la formación de estudiantes con habilidades sobresalientes. Los integrantes preparan los contenidos para dejar en alto el nombre del Perú.</p></template>
             </div>
           </article>
 
-          <article class="news-card reveal" data-category="Institucional">
-            <figure class="image-slot" data-image-slot="noticia-vacantes">
-              <div class="image-placeholder">
-                <svg class="image-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-4-4L5 21"></path></svg>
-                <span class="image-placeholder-title">Cargar imagen</span><span class="image-placeholder-hint">COAR Junín</span>
-                <label class="image-upload-control"><input class="image-file-input" type="file" accept="image/*"><span>Seleccionar archivo</span></label>
-              </div>
-              <img class="image-slot-image" data-image-target="noticia-vacantes" alt="Imagen pendiente: COAR Junín" hidden>
-              <button class="image-clear-button" type="button" hidden>Quitar imagen</button>
-            </figure>
+          <article class="news-card reveal" id="noticia-vacantes" data-category="Institucional" data-cover-title="Hasta el 20 de marzo se cubren vacantes en el COAR Junín">
             <div class="card-body">
               <div class="card-topline"><span class="category">Institucional</span><time class="card-date" datetime="2026-03-18">18 mar. 2026</time></div>
               <h3>Hasta el 20 de marzo se cubren vacantes en el COAR Junín</h3>
               <p class="card-summary">La directora, Miriam Hidalgo, informó llamados a accesitarios para cubrir hasta 100 vacantes. El plantel funciona en infraestructura contingente mientras se concluye el local definitivo.</p>
-              <p class="card-source">Fuente: Diario Correo · Huancayo</p>
-              <a class="card-link" href="https://diariocorreo.pe/edicion/huancayo/hasta-el-20-de-marzo-se-cubren-vacantes-en-el-coar-junin-noticia" target="_blank" rel="noopener noreferrer">Leer noticia original <span aria-hidden="true">→</span></a>
+              <p class="card-source">Fuente: Diario Correo · Huancayo · Foto publicada en la nota original</p>
+              <button type="button" class="open-news card-link" data-news-target="noticia-vacantes">Leer noticia completa <span aria-hidden="true">→</span></button>
+              <a class="card-link" href="https://diariocorreo.pe/edicion/huancayo/hasta-el-20-de-marzo-se-cubren-vacantes-en-el-coar-junin-noticia" target="_blank" rel="noopener noreferrer">Fuente original <span aria-hidden="true">→</span></a>
+              <template class="news-full"><p>COAR Junín inició el año escolar con el ingreso de estudiantes y el programa de inducción institucional. Hasta el <strong>20 de marzo</strong> se podían aceptar vacantes; la directora explicó que se realizaban llamados a accesitarios para cubrir el total de <strong>100 vacantes</strong>.</p>
+      <h4>Infraestructura</h4>
+      <p>El colegio funciona en contingencia en el colegio Amauta, en Ahuac, Chupaca, mientras se concluye el local definitivo. El texto informa que la instalación temporal se presta por dos años y que la construcción del local permanente debía acelerarse.</p>
+      <h4>Demanda y resultados académicos</h4>
+      <p>Según la nota, la demanda para ingresar se mantiene estable y la postulación no ha bajado pese a las limitaciones. La directora reportó que <strong>65,7%</strong> de estudiantes obtuvo el Diploma del Bachillerato Internacional en la última promoción.</p></template>
             </div>
           </article>
 
-          <article class="news-card reveal" data-category="Admisión">
-            <figure class="image-slot" data-image-slot="noticia-admision">
-              <div class="image-placeholder">
-                <svg class="image-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-4-4L5 21"></path></svg>
-                <span class="image-placeholder-title">Cargar imagen</span><span class="image-placeholder-hint">Admisión COAR Junín</span>
-                <label class="image-upload-control"><input class="image-file-input" type="file" accept="image/*"><span>Seleccionar archivo</span></label>
-              </div>
-              <img class="image-slot-image" data-image-target="noticia-admision" alt="Imagen pendiente: admisión COAR Junín" hidden>
-              <button class="image-clear-button" type="button" hidden>Quitar imagen</button>
-            </figure>
+          <article class="news-card reveal" id="noticia-admision" data-category="Admisión" data-cover-title="Más de 729 postulantes rinden prueba para una vacante en el COAR Junín">
             <div class="card-body">
               <div class="card-topline"><span class="category">Admisión</span><time class="card-date" datetime="2026-02-08">8 feb. 2026</time></div>
               <h3>Más de 729 postulantes rinden prueba para una vacante en el COAR Junín</h3>
               <p class="card-summary">En la región, 729 estudiantes compitieron por 100 vacantes. Huancayo, Tarma y Satipo fueron sedes; la prueba evaluó competencias lectoras y matemáticas durante 120 minutos.</p>
-              <p class="card-source">Fuente: Diario Correo · Huancayo</p>
-              <a class="card-link" href="https://diariocorreo.pe/edicion/huancayo/mas-de-729-postulantes-rinden-prueba-para-una-vacante-en-el-coar-junin-noticia/" target="_blank" rel="noopener noreferrer">Leer noticia original <span aria-hidden="true">→</span></a>
+              <p class="card-source">Fuente: Diario Correo · Huancayo · Foto publicada en la nota original</p>
+              <button type="button" class="open-news card-link" data-news-target="noticia-admision">Leer noticia completa <span aria-hidden="true">→</span></button>
+              <a class="card-link" href="https://diariocorreo.pe/edicion/huancayo/mas-de-729-postulantes-rinden-prueba-para-una-vacante-en-el-coar-junin-noticia/" target="_blank" rel="noopener noreferrer">Fuente original <span aria-hidden="true">→</span></a>
+              <template class="news-full"><p>La primera fase del <strong>Proceso Único de Admisión (PUA) 2026</strong> evaluó competencias lectoras y matemáticas en 120 minutos. En Junín participaron <strong>729 estudiantes</strong> por 100 vacantes finales.</p>
+      <h4>Sedes</h4>
+      <ul>
+        <li><strong>Huancayo:</strong> Universidad Continental; 589 estudiantes locales + 50 postulantes de COAR Huancavelica.</li>
+        <li><strong>Satipo:</strong> I.E. Francisco Irazola; 79 postulantes.</li>
+        <li><strong>Tarma:</strong> I.E. San Miguel de Acobamba; 61 postulantes.</li>
+      </ul>
+      <h4>Requisitos indicados</h4>
+      <ul><li>Puntualidad; ingreso entre 8:00 a. m. y 8:45 a. m.</li><li>Acompañamiento de padres o apoderados.</li><li>DNI y código único de inscripción.</li><li>No ingresar útiles, mochilas, calculadoras ni dispositivos electrónicos.</li></ul>
+      <h4>Proceso</h4>
+      <p>Publicación de resultados de la primera fase, entrevistas personales y lista final de ingresantes; confirmación de vacantes. La nota también menciona reclamos y otra fecha de publicación dentro del propio medio; conviene consultar la convocatoria oficial vigente.</p>
+      <p>La oportunidad permite acceder al currículo con Bachillerato Internacional. Esta nota corresponde a PUA 2026, no necesariamente a la convocatoria actual.</p></template>
             </div>
           </article>
 
-          <article class="news-card reveal" data-category="Olimpiadas">
-            <figure class="image-slot" data-image-slot="noticia-astronomia">
-              <div class="image-placeholder">
-                <svg class="image-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-4-4L5 21"></path></svg>
-                <span class="image-placeholder-title">Cargar imagen</span><span class="image-placeholder-hint">Olimpiada de Astronomía</span>
-                <label class="image-upload-control"><input class="image-file-input" type="file" accept="image/*"><span>Seleccionar archivo</span></label>
-              </div>
-              <img class="image-slot-image" data-image-target="noticia-astronomia" alt="Imagen pendiente: Olimpiada Mundial de Astronomía" hidden>
-              <button class="image-clear-button" type="button" hidden>Quitar imagen</button>
-            </figure>
+          <article class="news-card reveal" id="noticia-astronomia" data-category="Olimpiadas" data-cover-title="Dos estudiantes del COAR Junín ganan medalla de bronce en Olimpiada Mundial de Astronomía">
             <div class="card-body">
               <div class="card-topline"><span class="category">Olimpiadas</span><time class="card-date" datetime="2023-11-27">27 nov. 2023</time></div>
               <h3>Dos estudiantes del COAR Junín ganan medalla de bronce en Olimpiada Mundial de Astronomía</h3>
               <p class="card-summary">Josué Salinas Llana y Jhonwiller Gutierrez Sánchez obtuvieron dos medallas de bronce en la II Olimpiada Mundial Abierta de Astronomía, en Sochi, Rusia.</p>
-              <p class="card-source">Fuente: MINEDU · COAR Junín</p>
-              <a class="card-link" href="https://www.gob.pe/institucion/minedu/noticias/872980-dos-estudiantes-del-coar-junin-ganan-medalla-de-bronce-en-olimpiada-mundial-de-astronomia%20" target="_blank" rel="noopener noreferrer">Leer noticia oficial <span aria-hidden="true">→</span></a>
+              <p class="card-source">Fuente: MINEDU · COAR Junín · Foto publicada en la nota original</p>
+              <button type="button" class="open-news card-link" data-news-target="noticia-astronomia">Leer noticia completa <span aria-hidden="true">→</span></button>
+              <a class="card-link" href="https://www.gob.pe/institucion/minedu/noticias/872980-dos-estudiantes-del-coar-junin-ganan-medalla-de-bronce-en-olimpiada-mundial-de-astronomia%20" target="_blank" rel="noopener noreferrer">Fuente original <span aria-hidden="true">→</span></a>
+              <template class="news-full"><p>Josué Salinas Llana y Jhonwiller Gutierrez Sánchez, estudiantes de COAR Junín, obtuvieron <strong>dos medallas de bronce</strong>. Participaron en la <strong>II Olimpiada Mundial Abierta de Astronomía</strong>, realizada en Sochi, Rusia.</p>
+      <h4>Participación</h4>
+      <p>Cerca de 60 estudiantes de 14 países evaluaron tareas teóricas, prácticas, observación y pruebas; 97 tareas incluyeron mapas estelares, procesamiento de datos, análisis y pronósticos. La competencia combinó actividades académicas, integración, recreación, excursiones, conferencias, clases maestras y reuniones de liderazgo.</p>
+      <h4>Delegación peruana</h4>
+      <p>Cuatro estudiantes y dos docentes de COAR Junín formaron la delegación, seleccionada por conocimientos de ciencia y tecnología, inglés, creatividad y trabajo en equipo. La competencia promueve astronomía juvenil e intercambio internacional.</p></template>
             </div>
           </article>
-        </div>
 
-        <div class="no-results" id="no-results" hidden><strong>No encontramos noticias con esos criterios.</strong><br>Prueba otra palabra o limpia los filtros.</div>
+          <article class="news-card reveal" id="noticia-unaat" data-category="Institucional" data-cover-title="UNAAT y COAR Junín fortalecen alianza para impulsar el talento de jóvenes de alto rendimiento">
+            <div class="card-body">
+              <div class="card-topline"><span class="category">Institucional</span><time class="card-date" datetime="2026-08-11">11 ago. 2026</time></div>
+              <h3>UNAAT y COAR Junín fortalecen alianza para impulsar el talento de jóvenes de alto rendimiento</h3>
+              <p class="card-summary">El convenio amplía oportunidades de acceso, permanencia y desarrollo universitario, formación, investigación, innovación, orientación vocacional, becas alimentarias y responsabilidad social para estudiantes y egresados destacados.</p>
+              <p class="card-source">Fuente: UNAAT · Gob.pe · Foto publicada en la nota original</p>
+              <button type="button" class="open-news card-link" data-news-target="noticia-unaat">Leer noticia completa <span aria-hidden="true">→</span></button>
+              <a class="card-link" href="https://www.gob.pe/institucion/unaat/noticias/1428601-unaat-y-coar-junin-fortalecen-alianza-para-impulsar-el-talento-de-jovenes-de-alto-rendimiento" target="_blank" rel="noopener noreferrer">Fuente original <span aria-hidden="true">→</span></a>
+              <template class="news-full"><p>La Universidad Nacional Autónoma Altoandina de Tarma (UNAAT) y COAR Junín suscribieron un convenio interinstitucional. Busca generar nuevas oportunidades para estudiantes y egresados con desempeño académico, artístico y/o deportivo destacado.</p>
+      <h4>Contenido del acuerdo</h4>
+      <ul><li>Orientación vocacional.</li><li>Difusión de oferta académica.</li><li>Acceso y permanencia universitaria.</li><li>Becas alimentarias.</li><li>Capacitación, investigación, innovación.</li><li>Responsabilidad social.</li></ul>
+      <h4>Firma</h4>
+      <p>Participaron Milagro Rosario Henriquez Suarez (presidenta de la Comisión Organizadora de UNAAT), Miriam Hidalgo Marcos (directora general de COAR Junín), Alberto Almirón Ehui (vicepresidente académico de UNAAT) y David Salazar Espinoza (vicepresidente de investigación de UNAAT).</p>
+      <p>La ceremonia se realizó en COAR Junín, en el distrito de Ahuac, provincia de Chupaca, región Junín.</p></template>
+            </div>
+          </article>
+
+          <article class="news-card reveal" id="noticia-vitalfood" data-category="Vida estudiantil" data-cover-title="Alumnos del COAR Junín elaboran fideos instantáneos saludables con quinua y kiwicha">
+            <div class="card-body">
+              <div class="card-topline"><span class="category">Vida estudiantil</span><time class="card-date" datetime="2025-12-24">24 dic. 2025</time></div>
+              <h3>Alumnos del COAR Junín elaboran fideos instantáneos saludables con quinua y kiwicha</h3>
+              <p class="card-summary">El proyecto “VitalFood”, de estudiantes de 4.° B, revaloriza la quinua y la kiwicha para ofrecer fideos rápidos con menor riesgo para la salud; investigó formulaciones con apoyo de la UNCP.</p>
+              <p class="card-source">Fuente: Diario Correo · Huancayo · Foto publicada en la nota original</p>
+              <button type="button" class="open-news card-link" data-news-target="noticia-vitalfood">Leer noticia completa <span aria-hidden="true">→</span></button>
+              <a class="card-link" href="https://diariocorreo.pe/edicion/huancayo/alumnos-del-coar-junin-elaboran-fideos-instantaneos-saludables-a-base-se-quinua-y-kiwicha-fotos-noticia" target="_blank" rel="noopener noreferrer">Fuente original <span aria-hidden="true">→</span></a>
+              <template class="news-full"><p>El proyecto <strong>VitalFood</strong>, iniciado como pregunta en el aula, busca transformar el consumo de fideos instantáneos en alimentación saludable. El equipo de 4.° B propone fideos con quinua y kiwicha, granos andinos de alto valor nutricional y aporte proteico.</p>
+      <h4>Formulación</h4>
+      <p>El sazonador se elabora con vegetales y sal potásica, baja en sodio. Según la nota, se hicieron meses de investigación y pruebas técnicas para encontrar proporciones que no rompan los fideos y mantengan buen sabor. En una segunda nota sobre el proyecto se indica que el Laboratorio de Ingeniería de Alimentos de la UNCP apoyó seis pruebas con quinua, kiwicha, trigo, huevo y condimentos naturales; la situación se vincula con anemia y desnutrición.</p>
+      <h4>Reconocimiento</h4>
+      <p>El proyecto ganó <strong>Compartamos Impulsa</strong> y accedió a capital semilla. Hay apoyo técnico de la Facultad de Industrias Alimentarias de la Universidad Nacional del Centro del Perú.</p>
+      <h4>Estado</h4>
+      <p>El producto aún no está a la venta. Se proyectan formatos con tiempos de cocción de cinco a siete minutos, sin químicos dañinos; se informó un lanzamiento previsto para el año siguiente. El original menciona una versión titulada “Escolares del COAR Junín elabora fideos saludables a base de kiwicha y quinua”, ganadora de Compartamos Impulsa 2025.</p></template>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="news-carousel-footer">
+          <div class="news-carousel-controls">
+            <button type="button" class="news-carousel-button" id="news-prev" aria-label="Panel anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <button type="button" class="news-carousel-button" id="news-next" aria-label="Panel siguiente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+          <p class="news-carousel-status" id="news-panel-status" aria-live="polite">Panel 1 de 2</p>
+        </div>
+      </div>
+
+      <div class="no-results" id="no-results" hidden><strong>No encontramos noticias con esos criterios.</strong><br>Prueba otra palabra o limpia los filtros.</div>
         <div class="section-actions">
           <a class="button button-dark" href="https://www.minedu.gob.pe/colegios-de-alto-rendimiento/noticias.php" target="_blank" rel="noopener noreferrer">Ver noticias COAR en MINEDU</a>
           <a class="button button-light" href="https://www.minedu.gob.pe/colegios-de-alto-rendimiento/boletin.php" target="_blank" rel="noopener noreferrer">Boletín COAR</a>
         </div>
       </div>
     </section>
+
+
+    <dialog class="news-dialog report-details" id="news-dialog" aria-labelledby="news-dialog-title">
+      <div class="news-dialog-panel">
+        <div class="news-dialog-header">
+          <div>
+            <p class="section-kicker">Vida estudiantil · Municipio Escolar 2027</p>
+            <h2 id="news-dialog-title">FADER Coarino presenta diez propuestas para el Municipio Escolar 2027 del COAR Junín</h2>
+          </div>
+          <button type="button" class="news-dialog-close" id="news-dialog-close" aria-label="Cerrar panel">×</button>
+        </div>
+        <p class="news-dialog-lead">La lista propone coordinar la carga académica, ampliar los recursos de estudio y responder a las sugerencias del alumnado.</p>
+        <p>La lista FADER Coarino presentó en un afiche sus propuestas para el Municipio Escolar 2027 del COAR Junín. Su lema es «Escuchar · Organizar · Cumplir».</p>
+                <h4>Las diez propuestas del afiche</h4>
+                <ol>
+                  <li>Calendario único con semáforo de carga académica.</li>
+                  <li>Espacios para estudiar en grupo.</li>
+                  <li>Guía y feria de cursos electivos para tercer grado.</li>
+                  <li>Orientación universitaria y sobre becas.</li>
+                  <li>Internet y recursos para la biblioteca.</li>
+                  <li>Talleres de redacción académica y citas.</li>
+                  <li>Descanso y salud emocional.</li>
+                  <li>Residencia en buen estado.</li>
+                  <li>Escuchar sugerencias sobre el comedor y reducir el desperdicio.</li>
+                  <li>Buzón de sugerencias con respuesta.</li>
+                </ol>
+                <h4>Quiénes integran la lista</h4>
+                <ul>
+                  <li><strong>Alcalde escolar</strong> · Remy Alessandro Berrospi Casimiro</li>
+                  <li><strong>Teniente alcaldesa</strong> · Luciana Apolonia Mendoza Quiñonez</li>
+                  <li><strong>CONEI</strong> · Fernando Enrique Limaymanta Orellana</li>
+                  <li><strong>Vocal</strong> · Sayuri Rojas Sedano</li>
+                  <li><strong>Vocal</strong> · Mauricio Kento Buen Día Jimenez</li>
+                </ul>
+                <p>El afiche no indica cuándo será la votación ni en qué plazos se implementarían las propuestas.</p>
+                <form class="report-question" id="fader-question">
+                  <label for="fader-topic"><strong>¿Qué tema debería cubrir primero el periódico?</strong></label>
+                  <select id="fader-topic" required>
+                    <option value="">Elige un tema</option>
+                    <option value="estudio">Carga académica y espacios de estudio</option>
+                    <option value="orientacion">Electivos, becas y orientación</option>
+                    <option value="recursos">Biblioteca, internet y talleres</option>
+                    <option value="bienestar">Bienestar, residencia y comedor</option>
+                    <option value="participacion">Buzón de sugerencias</option>
+                  </select>
+                  <p>La respuesta se guarda solo en este navegador.</p>
+                  <button class="button button-accent" type="submit" disabled>Guardar mi elección</button>
+                  <p id="fader-status" role="status"></p>
+                </form>
+      </div>
+    </dialog>
 
     <section class="section section-soft" id="blog-estudiantes" aria-labelledby="blog-title">
       <div class="container">
@@ -903,20 +1272,19 @@
           <p>Reflexiones, proyectos e investigaciones de estudiantes del COAR Junín.</p>
         </div>
 
+        <div class="blog-extension-launch">
+          <a class="button button-accent" href="blogs-estudiantiles.html" target="_blank" rel="noopener">Elegir blog estudiantil <span aria-hidden="true">→</span></a>
+          <span>Pestaña nueva · 5 perfiles · una entrada cada uno · contenido de ejemplo, no real</span>
+        </div>
+
         <div class="student-blog" data-api="/api/student-blog">
           <div class="blog-layout">
             <div>
               <div class="access-panel" id="student-blog-gate">
                 <div class="access-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
                 <h3>Acceso estudiantil</h3>
-                <p>Usa el código asignado por el COAR Junín para leer y publicar entradas.</p>
-                <form class="student-form" id="student-login-form" autocomplete="off">
-                  <label for="student-token">Código o token de acceso</label>
-                  <div class="access-input-row"><input id="student-token" name="token" type="password" required><button type="submit">Entrar</button></div>
-                </form>
-                <p class="access-message" id="student-access-message" role="status" aria-live="polite"></p>
-                <a class="button request-access" href="mailto:dirgecoarjunin@minedu.gob.pe?subject=Acceso%20al%20blog%20estudiantil">Solicitar acceso</a>
-                <small>Prototipo web. La verificación real debe realizarse en servidor; no incluyas contraseñas ni datos sensibles.</small>
+                <p>Las entradas del blog están disponibles para la comunidad del COAR Junín con acceso institucional.</p>
+                <p class="access-message" id="student-access-message" role="status"></p>
               </div>
 
               <div id="student-blog-content" hidden>
@@ -935,20 +1303,26 @@
               </div>
             </div>
 
-            <aside class="blog-aside">
-              <figure class="image-slot image-slot--portrait" data-image-slot="blog-estudiantil">
-                <div class="image-placeholder">
-                  <svg class="image-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-4-4L5 21"></path></svg>
-                  <span class="image-placeholder-title">Cargar imagen</span><span class="image-placeholder-hint">Portada del blog</span>
-                  <label class="image-upload-control"><input class="image-file-input" type="file" accept="image/*"><span>Seleccionar archivo</span></label>
-                </div>
-                <img class="image-slot-image" data-image-target="blog-estudiantil" alt="Imagen pendiente: portada del blog" hidden>
-                <button class="image-clear-button" type="button" hidden>Quitar imagen</button>
-              </figure>
-              <p class="blog-aside-note">Vista previa local de la portada.</p>
-            </aside>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="section redaccion" id="redaccion" aria-labelledby="redaccion-title">
+      <div class="container redaccion-grid">
+        <div class="section-heading">
+          <h2 id="redaccion-title">Escribe para Voces del COAR</h2>
+          <p>¿Qué historia del colegio merece contarse? Puedes proponer una crónica, una entrevista, una reseña o un reportaje sobre un proyecto estudiantil.</p>
+          <a href="#blog-estudiantes">Ir al espacio estudiantil <span aria-hidden="true">→</span></a>
+        </div>
+        <details class="pitch-template" open>
+          <summary>Guía para proponer una historia</summary>
+          <ol>
+            <li>Escribe un título provisional y resume la historia en dos frases.</li>
+            <li>Explica por qué le importaría a alguien del COAR Junín.</li>
+            <li>Anota qué datos debes comprobar y a quién podrías entrevistar.</li>
+          </ol>
+          <p>Antes de publicar fotos o citas de otras personas, pídeles permiso.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -956,14 +1330,33 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-inner">
-        <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">CJ</span><span><strong>COAR Junín</strong><small>Noticias + Blog</small></span></a>
-        <nav class="footer-links" aria-label="Enlaces del pie"><a href="#noticias">Noticias</a><a href="#blog-estudiantes">Blog estudiantil</a></nav>
+        <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">CJ</span><span><strong>Voces del COAR</strong><small>COAR Junín</small></span></a>
+        <nav class="footer-links" aria-label="Enlaces del pie"><a href="#noticias">Noticias</a><a href="#blog-estudiantes">Blog estudiantil</a><a href="#redaccion">Participa</a></nav>
       </div>
-      <p class="source-note">Noticias con fuente original. No se reproducen logos ni imágenes institucionales. Los espacios de imagen aceptan archivos locales; para publicar imágenes permanentemente, añádelas al proyecto o conéctalas a almacenamiento en servidor. El blog requiere backend con autenticación, permisos, seguridad CSRF y persistencia.</p>
+      <p class="source-note">Cada noticia identifica su fuente.</p>
     </div>
   </footer>
+  </div>
 
   <button class="back-to-top" type="button" aria-label="Volver al inicio">↑</button>
+
+<button type="button" class="news-search-fab" id="news-search-fab" aria-label="Buscar noticias" aria-haspopup="dialog" aria-controls="news-search-dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+  </button>
+
+  <dialog class="news-search-dialog" id="news-search-dialog" aria-labelledby="news-search-title">
+    <div class="news-search-dialog-panel">
+      <div class="news-search-dialog-header">
+        <h2 id="news-search-title">Buscar noticias</h2>
+        <button type="button" id="news-search-close" class="news-search-close" aria-label="Cerrar búsqueda">×</button>
+      </div>
+      <form class="search-form" id="news-search-form" role="search">
+        <label for="news-search">Buscar en las noticias</label>
+        <div class="search-row"><input id="news-search" type="search" placeholder="Olimpiada, vacantes, astronomía…" autocomplete="off"><button type="submit">Buscar</button></div>
+      </form>
+      <div class="results-line"><span id="results-count" aria-live="polite">7 noticias</span><button id="clear-filters" type="button" hidden>Limpiar búsqueda</button></div>
+    </div>
+  </dialog>
 
   <script>
     (() => {
@@ -989,62 +1382,33 @@
       const menuToggle = document.getElementById('menu-toggle');
       const navMenu = document.getElementById('nav-menu');
       if (menuToggle && navMenu) {
+        const links = [...navMenu.querySelectorAll('a')];
+        function updateCurrentLink() {
+          const hash = window.location.hash || '#inicio';
+          const target = document.getElementById(hash.slice(1));
+          const section = target && target.closest('main section');
+          const current = section ? '#' + section.id : hash;
+          links.forEach((link) => {
+            if (link.hash === current) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }
+        function setMenuOpen(open) {
+          menuToggle.setAttribute('aria-expanded', String(open));
+          navMenu.classList.toggle('is-open', open);
+        }
         menuToggle.addEventListener('click', () => {
-          const open = menuToggle.getAttribute('aria-expanded') === 'true';
-          menuToggle.setAttribute('aria-expanded', String(!open));
-          navMenu.classList.toggle('is-open', !open);
+          setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
         });
-        navMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-          menuToggle.setAttribute('aria-expanded', 'false');
-          navMenu.classList.remove('is-open');
-        }));
-      }
-
-      /* Reusable image slots: local preview + replace + clear */
-      function initImageSlots() {
-        document.querySelectorAll('.image-slot').forEach((slot) => {
-          const input = slot.querySelector('.image-file-input');
-          const image = slot.querySelector('.image-slot-image');
-          const placeholder = slot.querySelector('.image-placeholder');
-          const clearButton = slot.querySelector('.image-clear-button');
-          if (!image) return;
-
-          function showImage() {
-            const hasImage = Boolean(image.getAttribute('src'));
-            image.hidden = !hasImage;
-            if (placeholder) placeholder.hidden = hasImage;
-            if (clearButton) clearButton.hidden = !hasImage;
-            slot.classList.toggle('has-image', hasImage);
-          }
-
-          if (input) {
-            input.addEventListener('change', () => {
-              const file = input.files && input.files[0];
-              if (!file) return;
-              if (!file.type.startsWith('image/')) { input.value = ''; return; }
-              if (image.dataset.objectUrl) URL.revokeObjectURL(image.dataset.objectUrl);
-              const objectUrl = URL.createObjectURL(file);
-              image.dataset.objectUrl = objectUrl;
-              image.src = objectUrl;
-              if (image.alt.includes('pendiente') || image.alt.includes('pending')) image.alt = file.name;
-              showImage();
-            });
-          }
-
-          if (clearButton) {
-            clearButton.addEventListener('click', () => {
-              if (image.dataset.objectUrl) URL.revokeObjectURL(image.dataset.objectUrl);
-              delete image.dataset.objectUrl;
-              image.removeAttribute('src');
-              if (input) input.value = '';
-              showImage();
-            });
-          }
-
-          showImage();
+        links.forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+        menuToggle.closest('nav').addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+          setMenuOpen(false);
+          menuToggle.focus();
         });
+        window.addEventListener('hashchange', updateCurrentLink);
+        updateCurrentLink();
       }
-      initImageSlots();
 
       /* Staggered scroll reveals */
       const revealTargets = [...document.querySelectorAll('.reveal')];
@@ -1085,54 +1449,270 @@
         }
       }
 
-      /* News search + categories */
+      const cards = [...document.querySelectorAll('.news-card')];
+      const normalize = (value) => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+      /* News panels */
+      const newsGrid = document.getElementById('news-grid');
+      const newsCarouselViewport = document.getElementById('news-carousel-viewport');
+      const newsCarouselTrack = document.getElementById('news-carousel-track');
+      const newsPrev = document.getElementById('news-prev');
+      const newsNext = document.getElementById('news-next');
+      const newsPanelStatus = document.getElementById('news-panel-status');
+      const MAX_PER_PANEL = 4;
+      let currentPanel = 0;
+      let totalPanels = 1;
+
+      function matchingCards() {
+        const query = normalize((searchInput && searchInput.value.trim()) || '');
+        return cards.filter((card) => !query || normalize(card.textContent || '').includes(query));
+      }
+
+      function chunkCards(items, size = MAX_PER_PANEL) {
+        const chunks = [];
+        for (let index = 0; index < items.length; index += size) chunks.push(items.slice(index, index + size));
+        return chunks;
+      }
+
+      function showPanel(index) {
+        const panels = [...newsCarouselTrack.querySelectorAll('.news-panel')];
+        totalPanels = panels.length;
+        currentPanel = Math.max(0, Math.min(totalPanels - 1, index));
+        panels.forEach((panel, position) => { panel.hidden = position !== currentPanel; });
+        newsPanelStatus.textContent = totalPanels ? 'Panel ' + (currentPanel + 1) + ' de ' + totalPanels : 'Sin resultados';
+        newsPrev.hidden = newsNext.hidden = totalPanels < 2;
+        newsPrev.setAttribute('aria-disabled', String(currentPanel === 0));
+        newsNext.setAttribute('aria-disabled', String(currentPanel >= totalPanels - 1));
+      }
+
+      function renderCarousel() {
+        if (!newsCarouselTrack) return;
+        const visibleCards = matchingCards();
+        const shownCards = new Set(visibleCards);
+        const chunks = chunkCards(visibleCards, MAX_PER_PANEL);
+
+        cards.forEach((card) => { card.hidden = !shownCards.has(card); });
+
+        const panels = chunks.map((chunk, index) => {
+          const panel = document.createElement('section');
+          panel.className = 'news-panel reveal is-visible';
+          panel.setAttribute('aria-label', `Panel ${index + 1} de ${chunks.length}; ${chunk.length} noticias`);
+          panel.dataset.panel = String(index + 1);
+          chunk.forEach((card) => { card.hidden = false; panel.appendChild(card); });
+          return panel;
+        });
+        newsCarouselTrack.replaceChildren(...panels);
+        if (noResults) noResults.hidden = visibleCards.length !== 0;
+        if (resultsCount) resultsCount.textContent = visibleCards.length === 1 ? '1 noticia' : `${visibleCards.length} noticias`;
+        if (clearFilters) clearFilters.hidden = !((searchInput && searchInput.value.trim()) || '');
+        showPanel(0);
+      }
+
+      function applyFilters() { renderCarousel(); }
+
+      if (newsPrev) newsPrev.addEventListener('click', () => showPanel(currentPanel - 1));
+      if (newsNext) newsNext.addEventListener('click', () => showPanel(currentPanel + 1));
+      if (newsCarouselViewport) {
+        newsCarouselViewport.addEventListener('keydown', (event) => {
+          if (event.target !== newsCarouselViewport) return;
+          if (event.key === 'ArrowLeft') { event.preventDefault(); showPanel(currentPanel - 1); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); showPanel(currentPanel + 1); }
+          if (event.key === 'Home') { event.preventDefault(); showPanel(0); }
+          if (event.key === 'End') { event.preventDefault(); showPanel(totalPanels - 1); }
+        });
+
+        /* Touch and mouse swipe, in addition to native sideways scrolling. */
+        let pointerStartX = 0;
+        let pointerStartY = 0;
+        let pointerDown = false;
+        let pointerMoved = false;
+        newsCarouselViewport.addEventListener('pointerdown', (event) => {
+          if (event.pointerType === 'mouse' && event.button !== 0) return;
+          pointerDown = true; pointerMoved = false; pointerStartX = event.clientX; pointerStartY = event.clientY;
+        });
+        newsCarouselViewport.addEventListener('pointermove', (event) => {
+          if (!pointerDown) return;
+          if (Math.abs(event.clientX - pointerStartX) > 8 || Math.abs(event.clientY - pointerStartY) > 8) pointerMoved = true;
+        });
+        newsCarouselViewport.addEventListener('pointerup', (event) => {
+          if (!pointerDown) return;
+          pointerDown = false;
+          const deltaX = event.clientX - pointerStartX;
+          const deltaY = event.clientY - pointerStartY;
+          if (pointerMoved && Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) showPanel(currentPanel + (deltaX < 0 ? 1 : -1));
+        });
+        newsCarouselViewport.addEventListener('pointercancel', () => { pointerDown = false; });
+      }
+
+      /* Minimal search FAB + dialog. */
+      const newsSearchFab = document.getElementById('news-search-fab');
+      const newsSearchDialog = document.getElementById('news-search-dialog');
+      const newsSearchClose = document.getElementById('news-search-close');
+      if (newsSearchFab && newsSearchDialog) newsSearchFab.addEventListener('click', () => { if (!newsSearchDialog.open) newsSearchDialog.showModal(); if (searchInput) searchInput.focus(); });
+      if (newsSearchClose && newsSearchDialog) newsSearchClose.addEventListener('click', () => newsSearchDialog.close());
+      if (newsSearchDialog) newsSearchDialog.addEventListener('click', (event) => { if (event.target === newsSearchDialog) newsSearchDialog.close(); });
+
+      /* Filters are intentionally removed; search is the only news filter. */
       const searchForm = document.getElementById('news-search-form');
       const searchInput = document.getElementById('news-search');
-      const filterButtons = [...document.querySelectorAll('.filter-button')];
-      const cards = [...document.querySelectorAll('.news-card')];
       const resultsCount = document.getElementById('results-count');
       const noResults = document.getElementById('no-results');
       const clearFilters = document.getElementById('clear-filters');
-      let activeCategory = 'todos';
-      const normalize = (value) => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-      function applyFilters() {
-        const query = normalize((searchInput && searchInput.value.trim()) || '');
-        let visible = 0;
-        cards.forEach((card) => {
-          const matchCategory = activeCategory === 'todos' || card.dataset.category === activeCategory;
-          const matchQuery = !query || normalize(card.textContent || '').includes(query);
-          const show = matchCategory && matchQuery;
-          card.hidden = !show;
-          if (show) visible += 1;
-        });
-        if (resultsCount) resultsCount.textContent = visible === 1 ? '1 noticia' : `${visible} noticias`;
-        if (noResults) noResults.hidden = visible !== 0;
-        if (clearFilters) clearFilters.hidden = !query && activeCategory === 'todos';
+      if (searchForm) searchForm.addEventListener('submit', (event) => { event.preventDefault(); applyFilters(); if (newsSearchDialog) newsSearchDialog.close(); });
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (clearFilters) clearFilters.addEventListener('click', () => { if (searchInput) searchInput.value = ''; applyFilters(); if (searchInput) searchInput.focus(); });
+      applyFilters();
+
+      /* Open every news item in a floating panel with its complete information. */
+      const newsDialog = document.getElementById('news-dialog');
+      const newsDialogPanel = newsDialog ? newsDialog.querySelector('.news-dialog-panel') : null;
+      const faderPanelHTML = newsDialogPanel ? newsDialogPanel.innerHTML : '';
+
+      function escapeHTML(value) {
+        return String(value || '').replace(/[&<>"']/g, (character) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        }[character]));
       }
 
-      filterButtons.forEach((button) => button.addEventListener('click', () => {
-        activeCategory = button.dataset.filter || 'todos';
-        filterButtons.forEach((item) => {
-          const selected = item === button;
-          item.classList.toggle('is-active', selected);
-          item.setAttribute('aria-pressed', String(selected));
+      function renderNewsDialog(card) {
+        if (!newsDialogPanel || !card) return;
+
+        if (card.id === 'noticia-fader') {
+          newsDialogPanel.innerHTML = faderPanelHTML;
+          initFaderQuestion();
+          return;
+        }
+
+        const title = card.querySelector('h3')?.textContent.trim() || 'Noticia de COAR Junín';
+        const category = card.querySelector('.category')?.textContent.trim() || card.dataset.category || 'COAR Junín';
+        const dateElement = card.querySelector('.card-date');
+        const date = dateElement?.textContent.trim() || dateElement?.getAttribute('datetime') || '';
+        const dateValue = dateElement?.getAttribute('datetime') || '';
+        const summary = card.querySelector('.card-summary')?.textContent.trim() || '';
+        const source = card.querySelector('.card-source')?.textContent.trim() || 'Fuente original';
+        const sourceLink = card.querySelector('.card-link[href]')?.href || '';
+        const sourceLinkText = card.querySelector('.card-link[href]')?.textContent.trim().replace(/\s*→\s*$/, '') || 'Leer noticia original';
+        const fullContent = card.querySelector('.news-full')?.innerHTML.trim() || `<p>${escapeHTML(summary)}</p>`;
+
+        newsDialogPanel.innerHTML = `
+          <div class="news-dialog-header">
+            <div>
+              <p class="section-kicker">${escapeHTML(category)}${date ? ` · ${escapeHTML(date)}` : ''}</p>
+              <h2 id="news-dialog-title">${escapeHTML(title)}</h2>
+            </div>
+            <button type="button" class="news-dialog-close" aria-label="Cerrar panel">×</button>
+          </div>
+          ${summary ? `<p class="news-dialog-lead">${escapeHTML(summary)}</p>` : ''}
+          
+          <div class="news-dialog-full">${fullContent}</div>
+          <p class="news-dialog-source"><strong>Fuente:</strong> ${escapeHTML(source.replace(/^Fuente:\s*/i, ''))}</p>
+          ${sourceLink ? `<p class="news-dialog-source-link"><a href="${escapeHTML(sourceLink)}" target="_blank" rel="noopener noreferrer">${escapeHTML(sourceLinkText)} <span aria-hidden="true">→</span></a></p>` : ''}
+          ${dateValue ? `<p class="news-dialog-date"><time datetime="${escapeHTML(dateValue)}">${escapeHTML(date)}</time></p>` : ''}
+        `;
+      }
+
+      function initFaderQuestion() {
+        const question = document.getElementById('fader-question');
+        if (!question || question.dataset.ready === 'true') return;
+        const topic = document.getElementById('fader-topic');
+        const feedback = document.getElementById('fader-status');
+        const choiceKey = 'voces-coar-fader-tema';
+        if (!topic || !feedback) return;
+        try {
+          const saved = localStorage.getItem(choiceKey);
+          if (saved && [...topic.options].some((option) => option.value === saved)) {
+            topic.value = saved;
+            feedback.textContent = 'Ya guardaste una elección. Puedes cambiarla.';
+          }
+        } catch { /* Local storage can be unavailable in a private preview. */ }
+        const submitButton = question.querySelector('button');
+        if (submitButton) submitButton.disabled = false;
+        question.dataset.ready = 'true';
+      }
+
+      function openNewsDialog(cardOrId) {
+        const card = typeof cardOrId === 'string' ? document.getElementById(cardOrId) : cardOrId;
+        if (!card || !newsDialog) return;
+        if (card.hidden && clearFilters) clearFilters.click();
+        renderNewsDialog(card);
+        if (!newsDialog.open) newsDialog.showModal();
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', (event) => {
+          if (event.target.closest('a, button, input, select, textarea, label, form')) return;
+          openNewsDialog(card);
         });
-        applyFilters();
-      }));
-      if (searchForm) searchForm.addEventListener('submit', (event) => { event.preventDefault(); applyFilters(); });
-      if (searchInput) searchInput.addEventListener('input', applyFilters);
-      if (clearFilters) clearFilters.addEventListener('click', () => {
-        if (searchInput) searchInput.value = '';
-        activeCategory = 'todos';
-        filterButtons.forEach((item) => {
-          const selected = item.dataset.filter === 'todos';
-          item.classList.toggle('is-active', selected);
-          item.setAttribute('aria-pressed', String(selected));
-        });
-        applyFilters();
       });
-      applyFilters();
+      document.querySelectorAll('.open-news').forEach((button) => button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const card = document.getElementById(button.dataset.newsTarget || 'noticia-fader');
+        openNewsDialog(card);
+      }));
+      if (newsDialog) newsDialog.addEventListener('click', (event) => {
+        if (event.target === newsDialog) { newsDialog.close(); return; }
+        if (event.target.closest('.news-dialog-close')) newsDialog.close();
+      });
+      if (newsDialog) newsDialog.addEventListener('submit', (event) => {
+        if (!event.target.matches('#fader-question')) return;
+        event.preventDefault();
+        const topic = document.getElementById('fader-topic');
+        const feedback = document.getElementById('fader-status');
+        if (!topic || !feedback || !topic.value) return;
+        try {
+          localStorage.setItem('voces-coar-fader-tema', topic.value);
+          feedback.textContent = 'Elección guardada en este navegador.';
+        } catch {
+          feedback.textContent = 'El navegador no permite guardar la elección.';
+        }
+      });
+
+      /* Carousel of existing news cards */
+      const carousel = document.getElementById('cover-carousel');
+      const coverTitle = document.getElementById('cover-title');
+      const coverCaption = document.getElementById('cover-caption');
+      const coverLink = document.getElementById('cover-link');
+      const headlines = cards.filter((card) => card.id);
+      let headlineIndex = 0;
+
+      function showHeadline(index) {
+        headlineIndex = (index + headlines.length) % headlines.length;
+        const card = headlines[headlineIndex];
+        coverTitle.textContent = card.dataset.coverTitle;
+        coverCaption.textContent = `En portada · ${card.dataset.category}`;
+        coverLink.setAttribute('href', '#' + card.id);
+      }
+      coverLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        const card = headlines[headlineIndex];
+        if (!card) return;
+        if (card.hidden) clearFilters.click();
+        openNewsDialog(card);
+      });
+      window.setInterval(() => {
+        if (!reducedMotion && !document.hidden && !document.getElementById('newspaper').hidden && !carousel.matches(':hover, :focus-within')) {
+          showHeadline(headlineIndex + 1);
+        }
+      }, 7000);
+
+      /* Access popup temporarily disabled; page content is shown directly. */
+      const newspaper = document.getElementById('newspaper');
+      if (newspaper) newspaper.hidden = false;
+
+      function openNewspaper() {
+        if (newspaper) newspaper.hidden = false;
+        const section = document.getElementById(window.location.hash.slice(1));
+        const behavior = reducedMotion ? 'auto' : 'smooth';
+
+        if (!section || section.id === 'inicio') {
+          window.scrollTo({ top: 0, left: 0, behavior });
+          const heroTitle = document.getElementById('hero-title');
+          if (heroTitle) heroTitle.focus({ preventScroll: true });
+        } else {
+          section.scrollIntoView({ block: 'start', inline: 'nearest', behavior });
+        }
+      }
     })();
   </script>
 
@@ -1144,10 +1724,8 @@
       const blogRoot = document.querySelector('.student-blog');
       if (!blogRoot) return;
       const API_BASE = (blogRoot.dataset.api || '/api/student-blog').replace(/\/$/, '');
-      const ACCESS_KEY = 'coar-student-blog-access';
       const gate = document.getElementById('student-blog-gate');
       const content = document.getElementById('student-blog-content');
-      const loginForm = document.getElementById('student-login-form');
       const postForm = document.getElementById('student-post-form');
       const postsContainer = document.getElementById('student-blog-posts');
       const accessMessage = document.getElementById('student-access-message');
@@ -1200,18 +1778,6 @@
         const posts = Array.isArray(payload) ? payload : ((payload && (payload.posts || payload.items)) || []);
         renderPosts(posts);
       }
-      if (loginForm) loginForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const tokenInput = document.getElementById('student-token');
-        setMessage(accessMessage, 'Verificando acceso…');
-        try {
-          await apiRequest('/login', { method: 'POST', body: JSON.stringify({ token: tokenInput ? tokenInput.value : '' }) });
-          sessionStorage.setItem(ACCESS_KEY, 'granted');
-          setBlogGranted(true); setMessage(accessMessage, 'Acceso concedido.', 'is-success');
-          if (tokenInput) tokenInput.value = '';
-          await loadStudentPosts();
-        } catch (error) { sessionStorage.removeItem(ACCESS_KEY); setBlogGranted(false); setMessage(accessMessage, error.message || 'No se pudo validar el acceso.', 'is-error'); }
-      });
       if (postForm) postForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         const titleInput = document.getElementById('student-post-title');
@@ -1228,11 +1794,16 @@
       });
       if (logoutButton) logoutButton.addEventListener('click', async () => {
         try { await apiRequest('/logout', { method: 'POST' }); } catch (error) { setMessage(postMessage, error.message || 'No se pudo cerrar la sesión en servidor.', 'is-error'); return; }
-        sessionStorage.removeItem(ACCESS_KEY); setBlogGranted(false); if (postsContainer) postsContainer.replaceChildren(); setMessage(accessMessage, 'Sesión cerrada.');
+        window.location.reload();
       });
-      if (sessionStorage.getItem(ACCESS_KEY) === 'granted') {
-        setBlogGranted(true); loadStudentPosts().catch((error) => { sessionStorage.removeItem(ACCESS_KEY); setBlogGranted(false); setMessage(accessMessage, error.message || 'No se pudo recuperar el acceso.', 'is-error'); });
-      } else setBlogGranted(false);
+      document.addEventListener('institutional-session', async () => {
+        try {
+          await loadStudentPosts();
+          setBlogGranted(true);
+        } catch {
+          setMessage(accessMessage, 'El blog estudiantil no está disponible para esta sesión.', 'is-error');
+        }
+      }, { once: true });
     })();
   </script>
 </body>
